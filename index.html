@@ -2,15 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MK442 STORE | المتجر الأول للبطاقات الرقمية والألعاب والخدمات الإبداعية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#050711" />
+  <title>MK442 STORE | المتجر الرقمي للبطاقات والألعاب والخدمات</title>
+
+  <!-- Custom Neon MK442 Favicon for Browser Tabs & Mobile Home Screen -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b1a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='25' fill='url(%23g)'%3EMK%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b1a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='25' fill='url(%23g)'%3EMK%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #050711;
-      --bg-surface: #0c1022;
-      --bg-card: rgba(15, 21, 43, 0.85);
+      --bg-surface: #0b1022;
+      --bg-card: rgba(14, 20, 41, 0.88);
       --border: rgba(255, 255, 255, 0.09);
       --border-glow: rgba(139, 92, 246, 0.45);
       --primary: #7c3aed;
@@ -19,12 +25,14 @@
       --gold: #f59e0b;
       --success: #10b981;
       --danger: #ef4444;
+      --discord: #5865f2;
+      --whatsapp: #25d366;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-dark);
@@ -33,7 +41,7 @@
       min-height: 100vh;
       background-image:
         radial-gradient(circle at 12% 15%, rgba(124, 58, 237, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 70%, rgba(6, 182, 212, 0.14), transparent 42%);
+        radial-gradient(circle at 88% 72%, rgba(6, 182, 212, 0.14), transparent 42%);
     }
 
     .bg-grid {
@@ -47,19 +55,19 @@
       pointer-events: none;
     }
 
-    /* Announcement Top Bar */
+    /* Top Promo Bar - ONLY MK442 IS SHOWN PUBLICLY */
     .promo-topbar {
-      background: linear-gradient(90deg, #4c1d95, #0e7490, #4c1d95);
+      background: linear-gradient(90deg, #3b0764, #0e7490, #3b0764);
       background-size: 200% 100%;
-      animation: gradientMove 6s linear infinite;
+      animation: gradientMove 7s linear infinite;
       text-align: center;
-      padding: 0.48rem 1rem;
-      font-size: 0.88rem;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.84rem;
       font-weight: 700;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
     @keyframes gradientMove {
@@ -70,24 +78,25 @@
       background: rgba(0, 0, 0, 0.45);
       border: 1px dashed #38bdf8;
       color: #fde047;
-      padding: 0.12rem 0.65rem;
+      padding: 0.12rem 0.6rem;
       border-radius: 6px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: 0.2s;
     }
-    .promo-code-chip:hover { background: #000; transform: scale(1.06); }
+    .promo-code-chip:hover { background: #000; transform: scale(1.05); }
 
-    /* Header / Navbar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 120;
       backdrop-filter: blur(20px);
-      background: rgba(5, 7, 17, 0.88);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(5, 7, 17, 0.9);
       border-bottom: 1px solid var(--border-glow);
-      padding: 0.8rem 4%;
+      padding: 0.75rem 4%;
     }
     .header-inner {
       max-width: 1400px;
@@ -95,86 +104,88 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       text-decoration: none;
     }
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       display: grid;
       place-items: center;
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: #fff;
-      box-shadow: 0 0 22px rgba(124, 58, 237, 0.55);
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.55);
+      flex-shrink: 0;
     }
     .brand-title {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       background: linear-gradient(90deg, #fff, #38bdf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.1;
     }
-    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .brand-sub { font-size: 0.7rem; color: var(--text-muted); }
 
     .search-wrapper {
       flex: 1;
-      min-width: 240px;
-      max-width: 480px;
+      min-width: 220px;
+      max-width: 460px;
       position: relative;
     }
     .search-box {
       width: 100%;
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px;
-      padding: 0.58rem 2.6rem 0.58rem 1rem;
+      border-radius: 11px;
+      padding: 0.55rem 2.4rem 0.55rem 0.9rem;
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
       transition: 0.25s;
     }
     .search-box:focus {
       border-color: var(--secondary);
       background: rgba(255,255,255,0.09);
-      box-shadow: 0 0 16px rgba(6, 182, 212, 0.25);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
     }
     .search-icon {
       position: absolute;
-      right: 12px;
+      right: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
       pointer-events: none;
+      font-size: 0.9rem;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
     .currency-selector {
       background: rgba(124, 58, 237, 0.18);
-      border: 1px solid rgba(124, 58, 237, 0.6);
+      border: 1px solid rgba(124, 58, 237, 0.55);
       color: #fff;
-      padding: 0.5rem 0.7rem;
+      padding: 0.46rem 0.6rem;
       border-radius: 10px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
       outline: none;
     }
@@ -184,63 +195,66 @@
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 0.5rem 0.8rem;
+      padding: 0.46rem 0.72rem;
       border-radius: 10px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .icon-btn:hover { border-color: var(--secondary); background: rgba(6,182,212,0.12); }
+    .icon-btn.logged-in { border-color: var(--success); background: rgba(16,185,129,0.14); }
 
     .cart-btn {
       background: linear-gradient(135deg, var(--primary), var(--accent));
       border: none;
       color: #fff;
-      padding: 0.52rem 1.05rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 10px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      box-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
+      gap: 0.4rem;
+      box-shadow: 0 0 16px rgba(124, 58, 237, 0.45);
       transition: 0.25s;
+      white-space: nowrap;
     }
-    .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(6, 182, 212, 0.6); }
+    .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(6, 182, 212, 0.55); }
 
     .badge-count {
       background: #fff;
       color: var(--bg-dark);
       border-radius: 999px;
       padding: 0 6px;
-      min-width: 20px;
-      font-size: 0.76rem;
+      min-width: 19px;
+      font-size: 0.74rem;
       font-weight: 900;
       text-align: center;
     }
 
-    /* Main Layout */
+    /* Main Container */
     .container {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 1.5rem 4% 4rem;
+      padding: 1.4rem 4% 4.5rem;
     }
 
-    /* Hero Carousel Slider */
+    /* Hero Slider */
     .hero-slider {
       position: relative;
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--border-glow);
-      margin-bottom: 1.75rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      margin-bottom: 1.6rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
     }
     .slides-track {
       display: flex;
@@ -250,16 +264,15 @@
     .slide {
       min-width: 100%;
       direction: rtl;
-      padding: 2.6rem 5%;
+      padding: 2.3rem 5%;
       display: grid;
       grid-template-columns: 1.3fr 0.9fr;
       align-items: center;
       gap: 2rem;
-      position: relative;
     }
     .slide-1 { background: linear-gradient(125deg, #0b112e 0%, #1e1b4b 50%, #083344 100%); }
-    .slide-2 { background: linear-gradient(125deg, #1f0a2e 0%, #581c87 50%, #0f172a 100%); }
-    .slide-3 { background: linear-gradient(125deg, #061b26 0%, #0f2942 50%, #31104a 100%); }
+    .slide-2 { background: linear-gradient(125deg, #1b0b2e 0%, #4c1d95 50%, #0f172a 100%); }
+    .slide-3 { background: linear-gradient(125deg, #061b26 0%, #0f2942 50%, #2e1065 100%); }
 
     .slide-tag {
       display: inline-flex;
@@ -268,17 +281,17 @@
       background: rgba(6, 182, 212, 0.16);
       border: 1px solid rgba(6, 182, 212, 0.45);
       color: #67e8f9;
-      padding: 0.3rem 0.9rem;
+      padding: 0.28rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
     .slide h1 {
-      font-size: clamp(1.65rem, 3.2vw, 2.75rem);
+      font-size: clamp(1.45rem, 3.2vw, 2.6rem);
       font-weight: 900;
-      line-height: 1.22;
-      margin-bottom: 0.8rem;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
     }
     .slide h1 span {
       background: linear-gradient(90deg, #38bdf8, #c084fc);
@@ -287,46 +300,45 @@
     }
     .slide p {
       color: #cbd5e1;
-      font-size: 1rem;
+      font-size: 0.96rem;
       line-height: 1.6;
-      margin-bottom: 1.4rem;
-      max-width: 580px;
+      margin-bottom: 1.3rem;
+      max-width: 560px;
     }
-    .slide-cta-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .slide-cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff;
       border: none;
-      padding: 0.72rem 1.5rem;
+      padding: 0.68rem 1.35rem;
       border-radius: 12px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: 0.25s;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.38);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.38);
     }
     .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
     .btn-outline {
       background: rgba(255,255,255,0.08);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.22);
-      padding: 0.72rem 1.35rem;
+      padding: 0.68rem 1.2rem;
       border-radius: 12px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: 0.25s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
     .btn-outline:hover { background: rgba(255,255,255,0.16); border-color: var(--secondary); }
 
-    .slide-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
+    .slide-visual { display: flex; justify-content: center; align-items: center; }
     .hero-cards-fan {
       display: flex;
       align-items: center;
@@ -335,159 +347,152 @@
       height: 230px;
       width: 100%;
     }
-    .hero-cards-fan .mini-fan-card {
-      position: absolute;
-      transition: 0.4s;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.65);
-    }
-    .hero-cards-fan .fan-left { transform: translateX(-70px) rotate(-11deg) scale(0.82); opacity: 0.9; z-index: 1; }
-    .hero-cards-fan .fan-right { transform: translateX(70px) rotate(11deg) scale(0.82); opacity: 0.9; z-index: 1; }
-    .hero-cards-fan .fan-center { transform: translateY(-6px) scale(0.95); z-index: 3; }
+    .hero-cards-fan .mini-fan-card { position: absolute; transition: 0.4s; }
+    .hero-cards-fan .fan-left { transform: translateX(-78px) rotate(-11deg) scale(0.8); z-index: 1; }
+    .hero-cards-fan .fan-right { transform: translateX(78px) rotate(11deg) scale(0.8); z-index: 1; }
+    .hero-cards-fan .fan-center { transform: translateY(-4px) scale(0.92); z-index: 3; }
 
     .slider-dots {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       z-index: 10;
     }
     .slider-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background: rgba(255,255,255,0.3);
       border: none;
       cursor: pointer;
       transition: 0.3s;
     }
-    .slider-dot.active { width: 28px; background: var(--secondary); }
+    .slider-dot.active { width: 26px; background: var(--secondary); }
 
-    /* Trust Strip & Geo Info */
+    /* Trust Strip */
     .trust-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.6rem;
     }
     .trust-item {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 0.9rem 1.1rem;
+      padding: 0.85rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
     .trust-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
       background: rgba(6, 182, 212, 0.14);
       display: grid;
       place-items: center;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       flex-shrink: 0;
     }
-    .trust-item h4 { font-size: 0.92rem; font-weight: 800; }
-    .trust-item p { font-size: 0.78rem; color: var(--text-muted); }
+    .trust-item h4 { font-size: 0.9rem; font-weight: 800; }
+    .trust-item p { font-size: 0.76rem; color: var(--text-muted); }
 
-    /* Quick Category Bar */
+    /* Categories Bar */
     .categories-bar {
       display: flex;
-      gap: 0.7rem;
+      gap: 0.6rem;
       overflow-x: auto;
       padding-bottom: 0.5rem;
-      margin-bottom: 1.6rem;
-      scrollbar-width: thin;
+      margin-bottom: 1.4rem;
+      -webkit-overflow-scrolling: touch;
     }
+    .categories-bar::-webkit-scrollbar { height: 5px; }
+    .categories-bar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 10px; }
     .cat-pill {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 0.62rem 1.2rem;
-      border-radius: 13px;
+      padding: 0.58rem 1.1rem;
+      border-radius: 12px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       transition: 0.25s;
     }
     .cat-pill:hover, .cat-pill.active {
       background: linear-gradient(135deg, rgba(124,58,237,0.35), rgba(6,182,212,0.28));
       border-color: var(--secondary);
       color: #fff;
-      box-shadow: 0 0 18px rgba(6,182,212,0.22);
+      box-shadow: 0 0 16px rgba(6,182,212,0.22);
     }
 
     /* Flash Deal Banner */
     .flash-bar {
-      background: linear-gradient(90deg, rgba(239,68,68,0.18), rgba(124,58,237,0.22), rgba(6,182,212,0.18));
-      border: 1px solid rgba(239,68,68,0.4);
+      background: linear-gradient(90deg, rgba(239,68,68,0.16), rgba(124,58,237,0.2), rgba(6,182,212,0.16));
+      border: 1px solid rgba(239,68,68,0.35);
       border-radius: 16px;
-      padding: 1rem 1.4rem;
-      margin-bottom: 2rem;
+      padding: 0.95rem 1.25rem;
+      margin-bottom: 1.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.9rem;
     }
-    .flash-left { display: flex; align-items: center; gap: 0.8rem; }
-    .flash-left h3 { font-size: 1.1rem; font-weight: 900; }
-    .countdown {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      direction: ltr;
-    }
+    .flash-left { display: flex; align-items: center; gap: 0.75rem; }
+    .flash-left h3 { font-size: 1.02rem; font-weight: 900; }
+    .countdown { display: flex; align-items: center; gap: 0.4rem; direction: ltr; }
     .time-box {
       background: #090d1f;
-      border: 1px solid rgba(239,68,68,0.55);
+      border: 1px solid rgba(239,68,68,0.5);
       border-radius: 9px;
-      padding: 0.35rem 0.65rem;
+      padding: 0.3rem 0.6rem;
       font-family: 'Orbitron', sans-serif;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       color: #fca5a5;
-      min-width: 44px;
+      min-width: 42px;
       text-align: center;
     }
 
-    /* Section Header & Sort */
+    /* Section Header */
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin: 2.2rem 0 1.25rem;
+      gap: 0.8rem;
+      margin: 2rem 0 1.2rem;
       border-right: 4px solid var(--secondary);
-      padding-right: 0.9rem;
+      padding-right: 0.85rem;
     }
-    .section-header h2 { font-size: 1.45rem; font-weight: 900; }
+    .section-header h2 { font-size: 1.35rem; font-weight: 900; }
     .sort-select {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 0.42rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 10px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       outline: none;
       cursor: pointer;
     }
 
-    /* Product Grid */
+    /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.35rem;
     }
 
     /* Product Card */
@@ -503,251 +508,260 @@
       position: relative;
     }
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--secondary);
       box-shadow: 0 14px 36px rgba(6, 182, 212, 0.2);
     }
 
-    .card-top-actions {
+    /* Floating corner heart ONLY — never overlaps card art! */
+    .wish-btn {
       position: absolute;
       top: 12px;
-      left: 12px;
       right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      z-index: 6;
-      pointer-events: none;
-    }
-    .card-badge {
-      background: linear-gradient(90deg, #ef4444, #f97316);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 0.22rem 0.65rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(239,68,68,0.45);
-      pointer-events: auto;
-    }
-    .card-badge.instant { background: linear-gradient(90deg, #059669, #10b981); box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
-    .card-badge.service { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
-
-    .wish-btn {
+      z-index: 8;
       width: 34px;
       height: 34px;
       border-radius: 50%;
       background: rgba(5, 7, 17, 0.72);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.16);
       color: #fff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 0.95rem;
-      pointer-events: auto;
+      font-size: 0.92rem;
       transition: 0.2s;
     }
-    .wish-btn:hover, .wish-btn.active { background: rgba(239,68,68,0.28); border-color: #ef4444; color: #f87171; transform: scale(1.1); }
+    .wish-btn:hover, .wish-btn.active {
+      background: rgba(239,68,68,0.28);
+      border-color: #ef4444;
+      transform: scale(1.08);
+    }
 
-    /* ============================================================
-       ULTRA-REALISTIC PHYSICAL GIFT CARD VISUALS (LIKE IMAGE 2)
-    ============================================================ */
+    .corner-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 8;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .corner-badge.service { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+
+    .inline-instant {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       REDESIGNED PREMIUM GIFT CARD ARTWORK (MATCHING IMAGE 2 - ZERO OVERLAP)
+    ===================================================================== */
     .gift-stage {
-      height: 235px;
-      background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.08), rgba(5,7,17,0.92));
+      height: 245px;
+      background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.09), rgba(5, 8, 20, 0.96));
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1rem;
       position: relative;
-      overflow: hidden;
       cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
-    .phys-card {
-      width: 158px;
-      height: 204px;
-      border-radius: 13px;
+
+    .rcard {
+      width: 164px;
+      height: 208px;
+      border-radius: 14px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 14px 28px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.15);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.14);
       display: flex;
       flex-direction: column;
-      transition: transform 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       user-select: none;
       direction: ltr;
+      font-family: 'Cairo', sans-serif;
     }
-    .card:hover .phys-card { transform: translateY(-4px) rotate(-1.5deg) scale(1.04); }
-    .phys-card::after {
+    .card:hover .rcard { transform: translateY(-4px) scale(1.045); }
+    .rcard::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(120deg, rgba(255,255,255,0.28) 0%, transparent 38%, transparent 65%, rgba(255,255,255,0.1) 100%);
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 35%, transparent 72%, rgba(255,255,255,0.08) 100%);
       pointer-events: none;
+      z-index: 5;
     }
 
-    /* Hanging Slot Cutout (Just like real retail cards!) */
-    .hanger-slot {
-      width: 44px;
-      height: 11px;
-      background: #0d1224;
-      border-radius: 999px;
-      margin: 7px auto 0;
-      position: relative;
-      box-shadow: inset 0 2px 3px rgba(0,0,0,0.75);
-      z-index: 4;
+    .rc-flag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(4px);
     }
-    .hanger-slot::before {
+    .rc-amount {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* 1. PlayStation Store Card (Clean White Top Wave + Iconic Royal Blue) */
+    .rcard-psn { background: linear-gradient(180deg, #006fcd 0%, #003791 58%, #001f5c 100%); }
+    .rcard-psn .psn-top {
+      background: #ffffff;
+      height: 58px;
+      padding: 10px 11px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+    .rcard-psn .psn-top::after {
       content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
-      background: #0d1224;
-      border-radius: 50%;
-      left: 50%;
-      top: -4px;
-      transform: translateX(-50%);
-    }
-
-    /* PlayStation Card Exact Retail Look (Matching User's Image 2) */
-    .phys-card.theme-psn { background: #003791; }
-    .theme-psn .pc-top {
-      background: #f8fafc;
-      height: 62px;
-      padding: 0 9px 6px;
-      position: relative;
-      color: #003087;
-    }
-    .theme-psn .pc-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: -6px;
-    }
-    .pc-flag-pill {
-      font-size: 0.72rem;
-      font-weight: 900;
-      background: #0f172a;
-      color: #fff;
-      padding: 1px 5px;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .theme-psn .pc-val {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #003087;
-      letter-spacing: -0.5px;
-    }
-    .theme-psn .pc-top-sub {
-      text-align: right;
-      font-size: 0.56rem;
-      font-weight: 800;
-      color: #1e3a8a;
-      line-height: 1.15;
-      margin-top: 2px;
-    }
-    .theme-psn .pc-body {
-      flex: 1;
-      background: linear-gradient(175deg, #0070d1 0%, #00439c 45%, #002875 100%);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 8px 9px;
-      text-align: center;
-    }
-    .theme-psn .pc-wave {
-      position: absolute;
-      top: -12px;
-      left: -10%;
-      width: 120%;
-      height: 24px;
-      background: #0070d1;
+      bottom: -14px;
+      left: -8%;
+      width: 116%;
+      height: 26px;
+      background: #006fcd;
       border-radius: 50% 50% 0 0;
       border-top: 3px solid #38bdf8;
     }
-    .theme-psn .ps-symbols {
-      position: absolute;
-      top: 4px;
-      inset-x: 8px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.65rem;
-      color: rgba(255,255,255,0.28);
-      font-weight: 900;
-    }
-    .pc-logo-center {
-      z-index: 2;
-      margin-top: 6px;
+    .rcard-psn .rc-amount { color: #003087; font-size: 1.25rem; }
+    .rcard-psn .psn-mid {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 10px 10px;
+      position: relative;
+      z-index: 3;
+      text-align: center;
     }
-    .pc-brand-text {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #fff;
-      display: flex;
+    .rcard-psn .psn-brand { color: #fff; font-size: 0.84rem; font-weight: 800; letter-spacing: 0.2px; }
+    .rcard-psn .psn-sub { color: rgba(255,255,255,0.75); font-size: 0.56rem; margin-top: auto; }
+
+    /* 2. Xbox Card (Rich Green Spotlight + Crisp Xbox Sphere) */
+    .rcard-xbox { background: radial-gradient(circle at 50% 55%, #22c55e 0%, #107c10 48%, #063d06 100%); padding: 12px; justify-content: space-between; }
+    .rcard-xbox .xb-top { display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-xbox .xb-word { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; font-weight: 900; color: #fff; letter-spacing: 1px; }
+    .rcard-xbox .rc-amount { color: #fff; font-size: 1.15rem; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    .rcard-xbox .xb-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; z-index: 2; }
+    .rcard-xbox .xb-foot { display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-xbox .xb-foot-txt { font-size: 0.6rem; font-weight: 800; color: rgba(255,255,255,0.88); }
+
+    /* 3. Fortnite V-Bucks Card (Vibrant Blue Burst + Coin Stack) */
+    .rcard-fortnite {
+      background: radial-gradient(circle at 50% 62%, #38bdf8 0%, #2563eb 45%, #1e1b4b 100%);
+      padding: 11px 10px 10px;
       align-items: center;
-      gap: 4px;
-      margin-top: 6px;
+      justify-content: space-between;
+      text-align: center;
     }
-    .pc-footer-note {
-      font-size: 0.48rem;
-      color: rgba(255,255,255,0.82);
-      line-height: 1.25;
+    .rcard-fortnite .fn-header { width: 100%; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-fortnite .fn-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      margin-top: 2px;
       z-index: 2;
     }
+    .rcard-fortnite .rc-amount {
+      color: #fde047;
+      font-size: 1.15rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+      z-index: 2;
+    }
+    .rcard-fortnite .fn-foot { font-size: 0.62rem; font-weight: 900; color: #e0f2fe; letter-spacing: 1px; z-index: 2; }
 
-    /* Xbox Theme */
-    .phys-card.theme-xbox { background: linear-gradient(160deg, #107c10 0%, #0b5a0b 55%, #052e05 100%); }
-    .theme-xbox .pc-top { background: #16a34a; height: 56px; padding: 0 9px; color: #fff; }
-    .theme-xbox .pc-val { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 900; color: #fff; }
-    .theme-xbox .pc-body { flex: 1; padding: 12px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+    /* 4. Roblox Card (Dark Edgy Metallic + Tilted Silver Logo) */
+    .rcard-roblox {
+      background: radial-gradient(circle at 50% 50%, #334155 0%, #0f172a 65%, #020617 100%);
+      padding: 12px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .rcard-roblox .rb-top { width: 100%; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-roblox .rb-title { font-family: 'Orbitron', sans-serif; font-size: 0.92rem; font-weight: 900; letter-spacing: 2px; color: #fff; z-index: 2; }
+    .rcard-roblox .rc-amount { color: #f8fafc; font-size: 1.12rem; background: rgba(255,255,255,0.1); padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); z-index: 2; }
 
-    /* Fortnite Theme */
-    .phys-card.theme-fortnite { background: linear-gradient(155deg, #2563eb 0%, #4f46e5 45%, #7e22ce 100%); }
-    .theme-fortnite .pc-top { background: #facc15; height: 56px; padding: 0 9px; color: #0f172a; }
-    .theme-fortnite .pc-val { font-family: 'Orbitron', sans-serif; font-size: 0.96rem; font-weight: 900; color: #0f172a; }
-    .theme-fortnite .pc-body { flex: 1; padding: 10px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+    /* 5. Steam Card (Brushed Charcoal Slate + Clean Steam Icon) */
+    .rcard-steam {
+      background: linear-gradient(155deg, #2a475e 0%, #1b2838 45%, #0f1722 100%);
+      padding: 12px;
+      justify-content: space-between;
+    }
+    .rcard-steam .st-top { display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-steam .rc-amount { color: #66c0f4; font-size: 1.2rem; }
+    .rcard-steam .st-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; z-index: 2; }
+    .rcard-steam .st-word { font-family: 'Orbitron', sans-serif; font-size: 0.96rem; font-weight: 900; letter-spacing: 2.5px; color: #fff; }
+    .rcard-steam .st-foot { text-align: center; font-size: 0.58rem; color: #94a3b8; letter-spacing: 0.5px; }
 
-    /* Roblox Theme */
-    .phys-card.theme-roblox { background: linear-gradient(155deg, #1e293b 0%, #0f172a 55%, #dc2626 140%); }
-    .theme-roblox .pc-top { background: #ffffff; height: 56px; padding: 0 9px; color: #0f172a; }
-    .theme-roblox .pc-val { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 900; color: #dc2626; }
-    .theme-roblox .pc-body { flex: 1; padding: 10px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+    /* 6. Discord Nitro Card (Pastel Purple-Pink Sparkle Aesthetic) */
+    .rcard-discord {
+      background: linear-gradient(155deg, #f472b6 0%, #a855f7 48%, #5865f2 100%);
+      padding: 12px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .rcard-discord .dc-top { width: 100%; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-discord .dc-sub { font-size: 0.62rem; font-weight: 900; letter-spacing: 1.5px; color: rgba(255,255,255,0.92); }
+    .rcard-discord .dc-nitro { font-family: 'Orbitron', sans-serif; font-size: 1.22rem; font-weight: 900; font-style: italic; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,0.3); }
+    .rcard-discord .rc-amount { font-size: 0.78rem; color: #fff; background: rgba(0,0,0,0.35); padding: 3px 9px; border-radius: 999px; }
 
-    /* Steam Theme */
-    .phys-card.theme-steam { background: linear-gradient(160deg, #1b2838 0%, #171a21 55%, #2a475e 100%); }
-    .theme-steam .pc-top { background: #66c0f4; height: 56px; padding: 0 9px; color: #171a21; }
-    .theme-steam .pc-val { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 900; color: #171a21; }
-    .theme-steam .pc-body { flex: 1; padding: 10px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+    /* 7. Apple Gift Card (Clean Matte White + Glowing Gradient Apple) */
+    .rcard-apple {
+      background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      padding: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rcard-apple .ap-top { width: 100%; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-apple .rc-amount { color: #0f172a; font-size: 1.15rem; }
+    .rcard-apple .ap-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .rcard-apple .ap-word { font-size: 0.92rem; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+    .rcard-apple .ap-foot { font-size: 0.56rem; color: #64748b; font-weight: 700; }
 
-    /* Discord Nitro Theme */
-    .phys-card.theme-discord { background: linear-gradient(155deg, #5865f2 0%, #8b5cf6 55%, #ec4899 100%); }
-    .theme-discord .pc-top { background: #1e1f22; height: 56px; padding: 0 9px; color: #fff; }
-    .theme-discord .pc-val { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 900; color: #f472b6; }
-    .theme-discord .pc-body { flex: 1; padding: 10px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+    /* 8. Google Play Card (Clean White + Multi-Color Prism) */
+    .rcard-gplay {
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      color: #0f172a;
+      padding: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rcard-gplay .gp-top { width: 100%; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+    .rcard-gplay .rc-amount { color: #01875f; font-size: 1.15rem; }
+    .rcard-gplay .gp-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .rcard-gplay .gp-word { font-size: 0.9rem; font-weight: 800; color: #334155; }
+    .rcard-gplay .gp-foot { font-size: 0.56rem; color: #64748b; font-weight: 700; }
 
-    /* Apple / iTunes Theme */
-    .phys-card.theme-apple { background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%); color: #0f172a; }
-    .theme-apple .pc-top { background: #0f172a; height: 56px; padding: 0 9px; color: #fff; }
-    .theme-apple .pc-val { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 900; color: #fff; }
-    .theme-apple .pc-body { flex: 1; padding: 10px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
-    .theme-apple .pc-brand-text, .theme-apple .pc-footer-note { color: #0f172a; }
-
-    /* Google Play Theme */
-    .phys-card.theme-gplay { background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%); color: #0f172a; }
-    .theme-gplay .pc-top { background: #01875f; height: 56px; padding: 0 9px; color: #fff; }
-    .theme-gplay .pc-val { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; font-weight: 900; color: #fff; }
-    .theme-gplay .pc-body { flex: 1; padding: 10px 8px 9px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
-    .theme-gplay .pc-brand-text, .theme-gplay .pc-footer-note { color: #0f172a; }
-
-    /* Game Cover Image */
+    /* Game Cover */
     .game-cover-wrap {
       height: 185px;
       position: relative;
@@ -755,33 +769,23 @@
       background: #0b1024;
       cursor: pointer;
     }
-    .game-cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-      display: block;
-    }
+    .game-cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
     .card:hover .game-cover-img { transform: scale(1.07); }
-    .game-cover-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,21,43,0.95) 0%, transparent 55%);
-    }
+    .game-cover-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,20,41,0.95) 0%, transparent 55%); }
     .game-platform-tag {
       position: absolute;
       bottom: 10px;
       right: 12px;
-      background: rgba(5,7,17,0.82);
+      background: rgba(5,7,17,0.84);
       border: 1px solid rgba(255,255,255,0.16);
-      padding: 0.18rem 0.6rem;
+      padding: 0.16rem 0.58rem;
       border-radius: 7px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #e2e8f0;
     }
 
-    /* Service Visual Header */
+    /* Service Header */
     .service-banner {
       height: 145px;
       position: relative;
@@ -791,75 +795,46 @@
       justify-content: center;
       gap: 0.4rem;
       cursor: pointer;
-      overflow: hidden;
     }
-    .service-banner .srv-emoji {
-      font-size: 2.8rem;
-      filter: drop-shadow(0 0 18px rgba(255,255,255,0.45));
-      transition: 0.3s;
-    }
-    .card:hover .service-banner .srv-emoji { transform: scale(1.15); }
+    .service-banner .srv-emoji { font-size: 2.7rem; filter: drop-shadow(0 0 16px rgba(255,255,255,0.45)); transition: 0.3s; }
+    .card:hover .service-banner .srv-emoji { transform: scale(1.14); }
     .service-banner .srv-tech {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 1px;
       background: rgba(0,0,0,0.45);
-      padding: 0.2rem 0.65rem;
+      padding: 0.18rem 0.62rem;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.2);
     }
 
-    /* Card Content Body */
-    .card-body {
-      padding: 1.15rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    /* Card Body */
+    .card-body { padding: 1.05rem 1.2rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
     .rating-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
-    .stars { color: var(--gold); font-weight: 800; }
-    .card-body h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
-      line-height: 1.35;
-      cursor: pointer;
-    }
-    .card-body h3:hover { color: var(--secondary); }
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-      margin-bottom: 0.9rem;
-    }
-
-    .selectors-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1rem;
-    }
-    .selectors-group label {
       font-size: 0.76rem;
       color: var(--text-muted);
-      margin-bottom: -0.35rem;
+      margin-bottom: 0.45rem;
+      gap: 0.4rem;
     }
+    .stars { color: var(--gold); font-weight: 800; }
+    .card-body h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 0.35rem; line-height: 1.35; cursor: pointer; }
+    .card-body h3:hover { color: var(--secondary); }
+    .card-desc { color: var(--text-muted); font-size: 0.84rem; line-height: 1.5; margin-bottom: 0.85rem; }
+
+    .selectors-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.95rem; }
+    .selectors-group label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: -0.32rem; }
     .card select {
       width: 100%;
-      background: rgba(5, 7, 17, 0.9);
+      background: rgba(5, 7, 17, 0.92);
       border: 1px solid rgba(255,255,255,0.16);
       color: #fff;
       padding: 0.48rem 0.7rem;
       border-radius: 9px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       outline: none;
       cursor: pointer;
     }
@@ -871,56 +846,125 @@
       justify-content: space-between;
       gap: 0.5rem;
       margin-top: auto;
-      padding-top: 0.85rem;
+      padding-top: 0.8rem;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
-    .price-current {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #38bdf8;
-    }
-    .price-old {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-      margin-right: 0.35rem;
-    }
+    .price-current { font-size: 1.2rem; font-weight: 900; color: #38bdf8; }
+    .price-old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; margin-right: 0.35rem; }
     .add-btn {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       border: none;
       color: #fff;
-      padding: 0.52rem 0.95rem;
+      padding: 0.52rem 0.92rem;
       border-radius: 10px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: 0.2s;
       white-space: nowrap;
     }
     .add-btn:hover { filter: brightness(1.12); transform: scale(1.03); }
 
-    /* Reviews Section */
+    /* Realistic Reviews Section */
+    .reviews-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
     }
     .review-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.2rem;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
-    .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
-    .verified-buyer { font-size: 0.72rem; color: var(--success); background: rgba(16,185,129,0.14); padding: 0.15rem 0.55rem; border-radius: 6px; }
+    .review-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .verified-buyer { font-size: 0.7rem; color: var(--success); background: rgba(16,185,129,0.14); padding: 0.14rem 0.5rem; border-radius: 6px; white-space: nowrap; }
+    .review-tag { font-size: 0.72rem; color: var(--text-muted); }
+    .review-reply {
+      margin-top: 0.4rem;
+      padding: 0.55rem 0.75rem;
+      background: rgba(124, 58, 237, 0.12);
+      border-right: 3px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* Floating Support Widget */
+    .support-fab {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 150;
+      background: linear-gradient(135deg, var(--discord), var(--primary));
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: 0.25s;
+    }
+    .support-fab:hover { transform: translateY(-3px) scale(1.04); }
+
+    .support-menu {
+      position: fixed;
+      bottom: 78px;
+      left: 22px;
+      width: 285px;
+      background: #0b1024;
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 1.1rem;
+      z-index: 155;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.75);
+      display: none;
+    }
+    .support-menu.open { display: block; }
+    .support-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #fff;
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: 0.6rem;
+      transition: 0.2s;
+    }
+    .support-link.dc { background: var(--discord); }
+    .support-link.wa { background: #16a34a; }
+    .support-link:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
     /* Drawers & Modals */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.74);
       backdrop-filter: blur(5px);
       z-index: 200;
       display: none;
@@ -932,12 +976,12 @@
       top: 0;
       left: 0;
       width: 100%;
-      max-width: 440px;
-      height: 100vh;
+      max-width: 430px;
+      height: 100dvh;
       background: #0a0e21;
       border-right: 1px solid var(--border-glow);
       z-index: 210;
-      padding: 1.4rem;
+      padding: 1.3rem;
       display: flex;
       flex-direction: column;
       transform: translateX(-100%);
@@ -949,7 +993,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 1rem;
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
     .close-btn {
@@ -967,10 +1011,10 @@
     .drawer-list {
       flex: 1;
       overflow-y: auto;
-      padding: 1rem 0;
+      padding: 0.9rem 0;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
     .cart-item {
       background: rgba(255,255,255,0.045);
@@ -980,14 +1024,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
-    .cart-item h4 { font-size: 0.92rem; line-height: 1.3; }
-    .cart-item small { color: var(--text-muted); font-size: 0.78rem; display: block; margin-top: 2px; }
+    .cart-item h4 { font-size: 0.9rem; line-height: 1.3; }
+    .cart-item small { color: var(--text-muted); font-size: 0.76rem; display: block; margin-top: 2px; }
     .qty-controls { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.45rem; }
     .qty-btn {
-      width: 25px;
-      height: 25px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
       border: 1px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.06);
@@ -999,17 +1043,14 @@
       background: rgba(239, 68, 68, 0.18);
       color: #fca5a5;
       border: none;
-      padding: 0.35rem 0.6rem;
+      padding: 0.34rem 0.6rem;
       border-radius: 7px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    .drawer-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-    .coupon-row { display: flex; gap: 0.5rem; margin-bottom: 0.65rem; }
+    .drawer-footer { border-top: 1px solid var(--border); padding-top: 0.9rem; }
+    .coupon-row { display: flex; gap: 0.5rem; margin-bottom: 0.55rem; }
     .coupon-row input {
       flex: 1;
       background: rgba(255,255,255,0.07);
@@ -1019,113 +1060,120 @@
       color: #fff;
       font-family: 'Orbitron', 'Cairo', sans-serif;
       text-transform: uppercase;
+      font-size: 0.86rem;
     }
     .coupon-row button {
       background: var(--primary);
       border: none;
       color: #fff;
-      padding: 0 1rem;
+      padding: 0 0.95rem;
       border-radius: 9px;
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
     }
-    .coupon-hints {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.85rem;
-    }
     .hint-tag {
+      display: inline-block;
       font-size: 0.74rem;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px dashed rgba(250, 204, 21, 0.45);
-      color: #fde047;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
       padding: 0.15rem 0.55rem;
       border-radius: 6px;
       cursor: pointer;
+      margin-bottom: 0.7rem;
     }
 
-    .summary-line { display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.92rem; }
-    .summary-total { display: flex; justify-content: space-between; font-size: 1.22rem; font-weight: 900; margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px dashed rgba(255,255,255,0.14); }
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 0.32rem; font-size: 0.9rem; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.18rem; font-weight: 900; margin-top: 0.4rem; padding-top: 0.45rem; border-top: 1px dashed rgba(255,255,255,0.14); }
 
     .checkout-btn {
       width: 100%;
       background: linear-gradient(90deg, #10b981, #059669);
       border: none;
       color: #fff;
-      padding: 0.85rem;
+      padding: 0.82rem;
       border-radius: 12px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 0.85rem;
-      box-shadow: 0 8px 20px rgba(16,185,129,0.3);
+      margin-top: 0.8rem;
+      box-shadow: 0 8px 20px rgba(16,185,129,0.28);
     }
 
-    /* Center Modals (Quick View / Checkout / Orders) */
+    /* Modals */
     .modal {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -48%) scale(0.95);
       width: 94%;
-      max-width: 600px;
-      max-height: 90vh;
+      max-width: 560px;
+      max-height: 90dvh;
       overflow-y: auto;
       background: #0b1024;
       border: 1px solid var(--border-glow);
-      border-radius: 22px;
-      padding: 1.5rem;
+      border-radius: 20px;
+      padding: 1.4rem;
       z-index: 230;
       display: none;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.82);
     }
     .modal.open { display: block; transform: translate(-50%, -50%) scale(1); }
 
-    .form-group { margin-bottom: 0.9rem; }
-    .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .auth-tab {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.55rem;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auth-tab.active { background: rgba(124,58,237,0.3); border-color: var(--secondary); color: #fff; }
+
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.28rem; }
     .form-input {
       width: 100%;
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 10px;
-      padding: 0.6rem 0.85rem;
+      padding: 0.58rem 0.85rem;
       color: #fff;
       font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
       outline: none;
     }
     .form-input:focus { border-color: var(--secondary); }
 
     .pay-methods {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 0.6rem;
-      margin: 0.6rem 0 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 0.55rem;
+      margin: 0.55rem 0 0.95rem;
     }
     .pay-option {
       background: rgba(255,255,255,0.05);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 0.65rem 0.5rem;
+      border-radius: 10px;
+      padding: 0.6rem 0.45rem;
       text-align: center;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       transition: 0.2s;
     }
-    .pay-option.active {
-      border-color: var(--secondary);
-      background: rgba(6,182,212,0.18);
-      box-shadow: 0 0 14px rgba(6,182,212,0.25);
-    }
+    .pay-option.active { border-color: var(--secondary); background: rgba(6,182,212,0.18); }
 
     /* Footer */
     footer {
-      background: rgba(6, 9, 22, 0.95);
+      background: rgba(6, 9, 22, 0.96);
       border-top: 1px solid var(--border-glow);
-      padding: 2.5rem 4% 1.8rem;
+      padding: 2.3rem 4% 2rem;
       margin-top: 3rem;
     }
     .footer-inner {
@@ -1133,24 +1181,24 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2rem;
-      margin-bottom: 1.8rem;
+      gap: 1.8rem;
+      margin-bottom: 1.5rem;
     }
-    .pay-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    .pay-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.75rem; }
     .pay-badge {
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.14);
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 7px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
     .footer-bottom {
       text-align: center;
-      padding-top: 1.2rem;
+      padding-top: 1.1rem;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     /* Toast */
@@ -1161,32 +1209,58 @@
       background: #0f172a;
       border: 1px solid var(--secondary);
       color: #fff;
-      padding: 0.85rem 1.35rem;
+      padding: 0.8rem 1.25rem;
       border-radius: 13px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.65);
       z-index: 400;
-      transform: translateY(150%);
+      transform: translateY(160%);
       transition: 0.3s;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      max-width: calc(100vw - 48px);
     }
     .toast.show { transform: translateY(0); }
 
-    @media (max-width: 850px) {
-      .slide { grid-template-columns: 1fr; text-align: center; padding: 2rem 6% 3rem; }
+    /* =====================================================================
+       MOBILE RESPONSIVE OPTIMIZATION (PHONES & TABLETS)
+    ===================================================================== */
+    @media (max-width: 860px) {
+      .slide { grid-template-columns: 1fr; text-align: center; padding: 1.8rem 5% 2.6rem; }
       .slide-cta-row { justify-content: center; }
       .slide-visual { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 0.65rem 3.5%; }
+      .header-inner { gap: 0.6rem; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 1.12rem; }
+      .search-wrapper { order: 3; min-width: 100%; max-width: 100%; }
+      .nav-actions { width: auto; gap: 0.38rem; }
+      .icon-btn span.txt-hide-sm { display: none; }
+      .currency-selector { font-size: 0.78rem; padding: 0.42rem 0.45rem; }
+      .cart-btn { padding: 0.44rem 0.72rem; font-size: 0.82rem; }
+      .container { padding: 1rem 3.5% 5.5rem; }
+      .grid { grid-template-columns: 1fr; gap: 1.1rem; }
+      .trust-strip { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+      .trust-item { padding: 0.7rem; gap: 0.55rem; }
+      .trust-item h4 { font-size: 0.82rem; }
+      .trust-item p { font-size: 0.7rem; }
+      .section-header h2 { font-size: 1.18rem; }
+      .support-fab { bottom: 14px; left: 14px; padding: 0.6rem 0.95rem; font-size: 0.82rem; }
+      .support-menu { left: 14px; bottom: 68px; width: calc(100vw - 28px); max-width: 310px; }
+      .toast { right: 14px; bottom: 72px; }
     }
   </style>
 </head>
 <body>
   <div class="bg-grid"></div>
 
-  <!-- Top Promo Announcement Bar -->
+  <!-- Top Promo Bar (Public Code: MK442 ONLY) -->
   <div class="promo-topbar">
-    <span>🔥 عرض خاص لفترة محدودة: خصم <strong>43%</strong> على جميع البطاقات والألعاب والخدمات بكود:</span>
-    <span class="promo-code-chip" onclick="quickApplyCode('4FHD')" title="اضغط لنسخ وتفعيل الكود">4FHD 📋</span>
-    <span id="geoTopBadge" style="opacity:0.9;">🌍 جاري تحديد عملة دولتك...</span>
+    <span>💎 استخدم كود المبدع لخصم <strong>10%</strong> على جميع طلباتك:</span>
+    <span class="promo-code-chip" onclick="quickApplyPublicCode('MK442')" title="اضغط للنسخ والتفعيل">MK442 📋</span>
+    <span id="geoTopBadge" style="opacity:0.92;">🌍 جاري تحديد عملة دولتك...</span>
   </div>
 
   <!-- Navbar -->
@@ -1196,47 +1270,55 @@
         <div class="brand-logo">MK</div>
         <div>
           <div class="brand-title">MK442 STORE</div>
-          <div class="brand-sub">البطاقات الرقمية • الألعاب • خدمات MK442</div>
+          <div class="brand-sub">بطاقات رقمية • ألعاب • خدمات MK442</div>
         </div>
       </a>
 
       <div class="search-wrapper">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن ستور سوني $90، فورت نايت، فورزا، تصميم ماب..." oninput="renderAll()">
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن ستور سوني، إكسبوكس، فورت نايت، ألعاب..." oninput="renderAll()">
       </div>
 
       <div class="nav-actions">
         <select id="currencySelect" class="currency-selector" onchange="changeCurrency(this.value)">
-          <option value="SAR">🇸🇦 السعودية (SAR)</option>
-          <option value="KWD">🇰🇼 الكويت (KWD)</option>
-          <option value="AED">🇦🇪 الإمارات (AED)</option>
-          <option value="QAR">🇶🇦 قطر (QAR)</option>
-          <option value="BHD">🇧🇭 البحرين (BHD)</option>
-          <option value="OMR">🇴🇲 عُمان (OMR)</option>
-          <option value="USD">🇺🇸 أمريكا / عالمي (USD)</option>
-          <option value="EUR">🇪🇺 أوروبا (EUR)</option>
+          <option value="SAR">🇸🇦 SAR</option>
+          <option value="KWD">🇰🇼 KWD</option>
+          <option value="AED">🇦🇪 AED</option>
+          <option value="QAR">🇶🇦 QAR</option>
+          <option value="BHD">🇧🇭 BHD</option>
+          <option value="OMR">🇴🇲 OMR</option>
+          <option value="USD">🇺🇸 USD</option>
+          <option value="EUR">🇪🇺 EUR</option>
         </select>
 
-        <button class="icon-btn" onclick="openOrdersModal()" title="سجل طلباتي">📦 طلباتي <span class="badge-count" id="ordersCount">0</span></button>
-        <button class="icon-btn" onclick="toggleWishlist()" title="المفضلة">❤️ <span class="badge-count" id="wishCount">0</span></button>
-        <button class="cart-btn" onclick="toggleCart()">🛒 السلة <span class="badge-count" id="cartCount">0</span></button>
+        <button class="icon-btn" id="accountBtn" onclick="openAccountModal()" title="حسابي وطلباتي">
+          👤 <span class="txt-hide-sm" id="accountBtnLabel">تسجيل الدخول</span>
+        </button>
+
+        <button class="icon-btn" onclick="toggleWishlist()" title="المفضلة">
+          ❤️ <span class="badge-count" id="wishCount">0</span>
+        </button>
+
+        <button class="cart-btn" onclick="toggleCart()">
+          🛒 <span class="txt-hide-sm">السلة</span> <span class="badge-count" id="cartCount">0</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Carousel Slider -->
+    <!-- Hero Carousel -->
     <section class="hero-slider">
       <div class="slides-track" id="slidesTrack">
         <!-- Slide 1 -->
         <div class="slide slide-1">
           <div>
-            <div class="slide-tag">⚡ تسليم فوري للأكواد خلال ثوانٍ • جميع الدول</div>
-            <h1>بطاقات <span>PlayStation & Xbox</span> الأصلية بأفضل سعر</h1>
-            <p>اختر دولتك (سعودي، أمريكي، كويتي، إماراتي، بريطاني) والفئة من 10$ إلى 100$ مع تحويل تلقائي لعملة بلدك.</p>
+            <div class="slide-tag">⚡ تسليم رقمي فوري • جميع الحسابات والدول</div>
+            <h1>بطاقات <span>PlayStation & Xbox</span> الأصلية بتسليم لحظي</h1>
+            <p>اختر دولتك (سعودي، أمريكي، كويتي، إماراتي، بريطاني) والفئة المناسبة لك، مع تحويل تلقائي لعملة بلدك وحفظ كامل لمشترياتك في حسابك.</p>
             <div class="slide-cta-row">
-              <button class="btn-primary" onclick="scrollToSection('section-cards')">💳 تصفح البطاقات الآن</button>
-              <button class="btn-outline" onclick="quickApplyCode('4FHD')">🎁 فعّل كود خصم 4FHD (-43%)</button>
+              <button class="btn-primary" onclick="scrollToSection('section-cards')">💳 تصفح البطاقات</button>
+              <button class="btn-outline" onclick="openAccountModal()">👤 أنشئ حسابك واحفظ طلباتك</button>
             </div>
           </div>
           <div class="slide-visual">
@@ -1251,19 +1333,19 @@
         <!-- Slide 2 -->
         <div class="slide slide-2">
           <div>
-            <div class="slide-tag">🔥 عرض الكوبون الأضخم في المتجر</div>
-            <h1>وفر <span>43% فوراً</span> باستخدام كود الخصم <span>4FHD</span></h1>
-            <p>استخدم كود <strong>4FHD</strong> في السلة واحصل على خصم حقيقي 43% على بطاقات الشحن، الألعاب المدفوعة، والخدمات المخصصة!</p>
+            <div class="slide-tag">🎮 عروض ألعاب الـ PC والكونسول</div>
+            <h1>أشهر الألعاب المدفوعة بخصومات تصل إلى <span>75%</span></h1>
+            <p>احصل على مفاتيح أصلية لأقوى الألعاب مع خصم إضافي 10% عند استخدام كود <strong>MK442</strong> داخل السلة.</p>
             <div class="slide-cta-row">
-              <button class="btn-primary" onclick="quickApplyCode('4FHD')">🔥 تطبيق كود 4FHD الآن</button>
-              <button class="btn-outline" onclick="scrollToSection('section-games')">🎮 تصفح الألعاب المخفضة</button>
+              <button class="btn-primary" onclick="scrollToSection('section-games')">🕹️ استكشف الألعاب</button>
+              <button class="btn-outline" onclick="quickApplyPublicCode('MK442')">💎 تفعيل كود MK442</button>
             </div>
           </div>
           <div class="slide-visual">
-            <div style="text-align:center; background:rgba(0,0,0,0.45); border:2px dashed #38bdf8; border-radius:22px; padding:1.8rem 2.6rem;">
-              <div style="font-size:0.9rem; color:#fde047; font-weight:800;">خصم فوري على السلة</div>
-              <div style="font-family:'Orbitron'; font-size:3.5rem; font-weight:900; color:#fff; line-height:1.1;">43%</div>
-              <div style="font-family:'Orbitron'; font-size:1.35rem; color:#38bdf8; margin-top:0.3rem;">CODE: 4FHD</div>
+            <div style="text-align:center; background:rgba(0,0,0,0.42); border:1px dashed #38bdf8; border-radius:20px; padding:1.6rem 2.3rem;">
+              <div style="font-size:0.88rem; color:#7dd3fc; font-weight:800;">كود المبدع والخصم الرسمي</div>
+              <div style="font-family:'Orbitron'; font-size:2.6rem; font-weight:900; color:#fff; line-height:1.2;">MK442</div>
+              <div style="font-size:0.9rem; color:#fde047; font-weight:800;">خصم فوري 10% في السلة</div>
             </div>
           </div>
         </div>
@@ -1271,20 +1353,20 @@
         <!-- Slide 3 -->
         <div class="slide slide-3">
           <div>
-            <div class="slide-tag">🚀 استوديو MK442 للبرمجة والتصميم</div>
-            <h1>خدمات <span>UEFN و Roblox</span> والبرمجة والتمثيل الصوتي</h1>
-            <p>تصميم مابات فورت نايت وروبلوكس، تطوير برامج وتعديل أداء البي سي، تصميم 3D في Blender، ومونتاج وتمثيل صوتي بـ 3 لغات.</p>
+            <div class="slide-tag">🚀 استوديو MK442 للخدمات الإبداعية</div>
+            <h1>تصميم مابات <span>UEFN & Roblox</span> وبرمجة وتمثيل صوتي</h1>
+            <p>نفّذ مشروعك باحترافية مع فريق MK442، وتواصل معنا مباشرة عبر سيرفر الديسكورد الرسمي أو الواتساب لمتابعة طلبك لحظة بلحظة.</p>
             <div class="slide-cta-row">
-              <button class="btn-primary" onclick="scrollToSection('section-services')">🛠️ استكشف خدمات MK442</button>
-              <button class="btn-outline" onclick="quickApplyCode('MK442')">💎 كود المبدع: MK442</button>
+              <button class="btn-primary" onclick="scrollToSection('section-services')">🛠️ تصفح الخدمات</button>
+              <a class="btn-outline" href="https://discord.gg/DkEpAqqnZ5" target="_blank" rel="noopener">💬 سيرفر الديسكورد</a>
             </div>
           </div>
           <div class="slide-visual">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-              <div style="background:rgba(255,255,255,0.08); padding:1rem; border-radius:14px; text-align:center;">🗺️<br><strong>UEFN & Verse</strong></div>
-              <div style="background:rgba(255,255,255,0.08); padding:1rem; border-radius:14px; text-align:center;">💻<br><strong>PC & Scripts</strong></div>
-              <div style="background:rgba(255,255,255,0.08); padding:1rem; border-radius:14px; text-align:center;">🎙️<br><strong>AR / EN / ES VA</strong></div>
-              <div style="background:rgba(255,255,255,0.08); padding:1rem; border-radius:14px; text-align:center;">🎨<br><strong>Blender 3D</strong></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+              <div style="background:rgba(255,255,255,0.08); padding:0.95rem; border-radius:14px; text-align:center;">🗺️<br><strong>UEFN & Verse</strong></div>
+              <div style="background:rgba(255,255,255,0.08); padding:0.95rem; border-radius:14px; text-align:center;">💻<br><strong>PC & Scripts</strong></div>
+              <div style="background:rgba(255,255,255,0.08); padding:0.95rem; border-radius:14px; text-align:center;">🎙️<br><strong>AR / EN / ES VA</strong></div>
+              <div style="background:rgba(255,255,255,0.08); padding:0.95rem; border-radius:14px; text-align:center;">🎨<br><strong>Blender 3D</strong></div>
             </div>
           </div>
         </div>
@@ -1297,43 +1379,43 @@
       </div>
     </section>
 
-    <!-- Trust Badges Strip -->
+    <!-- Trust Strip -->
     <section class="trust-strip">
       <div class="trust-item">
         <div class="trust-icon">⚡</div>
-        <div><h4>تسليم رقمي فوري</h4><p>توصلك الأكواد خلال ثوانٍ بعد التأكيد</p></div>
+        <div><h4>تسليم رقمي فوري</h4><p>أكواد رسمية تصل فوراً بعد التأكيد</p></div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon">🛡️</div>
-        <div><h4>ضمان ذهبي 100%</h4><p>أكواد رسمية ومضمونة لجميع الريجونات</p></div>
+        <div class="trust-icon">👤</div>
+        <div><h4>حساب شخصي محفوظ</h4><p>احفظ فواتيرك ومشترياتك في حسابك</p></div>
       </div>
       <div class="trust-item">
         <div class="trust-icon">💱</div>
-        <div><h4>تسعير ذكي لبلدك</h4><p>ريال، دينار، درهم، دولار تلقائياً</p></div>
+        <div><h4>عملة بلدك تلقائياً</h4><p>ريال، دينار، درهم، دولار بدون تعقيد</p></div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon">⭐</div>
-        <div><h4>تقييم 4.9 / 5.0</h4><p>أكثر من 15,000+ طلب ناجح</p></div>
+        <div class="trust-icon">💬</div>
+        <div><h4>دعم ديسكورد وواتساب</h4><p>رد سريع ومتابعة مباشرة لطلباتك</p></div>
       </div>
     </section>
 
-    <!-- Quick Categories Strip -->
-    <div class="categories-bar" id="categoriesBar">
+    <!-- Quick Categories -->
+    <div class="categories-bar">
       <button class="cat-pill active" onclick="setFilter('all', this)">🔥 الكل</button>
       <button class="cat-pill" onclick="setFilter('cards', this)">💳 جميع البطاقات</button>
-      <button class="cat-pill" onclick="setFilter('psn', this)">🎮 بلايستيشن ستور</button>
+      <button class="cat-pill" onclick="setFilter('psn', this)">🎮 بلايستيشن</button>
       <button class="cat-pill" onclick="setFilter('xbox', this)">🟢 إكسبوكس</button>
-      <button class="cat-pill" onclick="setFilter('fortnite', this)">⚡ فورت نايت V-Bucks</button>
+      <button class="cat-pill" onclick="setFilter('fortnite', this)">⚡ فورت نايت</button>
       <button class="cat-pill" onclick="setFilter('games', this)">🕹️ الألعاب المخفضة</button>
       <button class="cat-pill" onclick="setFilter('services', this)">🚀 خدمات MK442</button>
     </div>
 
-    <!-- Flash Deal Timer -->
+    <!-- Flash Deal Bar -->
     <div class="flash-bar">
       <div class="flash-left">
-        <span style="font-size:1.7rem;">⚡</span>
+        <span style="font-size:1.6rem;">⚡</span>
         <div>
-          <h3>عروض اليوم الخاطفة — خصومات تصل إلى 75% + كود <span style="color:#fde047;">4FHD</span></h3>
+          <h3>عروض اليوم — خصومات على الألعاب + كود <span style="color:#fde047;">MK442</span></h3>
           <small style="color:var(--text-muted);">ينتهي العرض الترويجي بعد:</small>
         </div>
       </div>
@@ -1344,19 +1426,19 @@
       </div>
     </div>
 
-    <!-- Section 1: Realistic Gift Cards -->
+    <!-- Section 1: Redesigned Gift Cards -->
     <section id="section-cards">
       <div class="section-header">
-        <h2>💳 بطاقات الستور والشحن (تحديث مباشر لصورة البطاقة)</h2>
-        <span style="color: var(--text-muted); font-size: 0.88rem;">اختر الدولة والفئة وشاهد البطاقة تتغير فوراً</span>
+        <h2>💳 بطاقات الستور والشحن</h2>
+        <span style="color: var(--text-muted); font-size: 0.85rem;">اختر الدولة والقيمة وتتغير البطاقة أمامك فوراً</span>
       </div>
       <div class="grid" id="cardsGrid"></div>
     </section>
 
-    <!-- Section 2: Popular Paid Games on Sale -->
+    <!-- Section 2: Paid Games on Sale -->
     <section id="section-games">
       <div class="section-header">
-        <h2>🎮 أشهر الألعاب المدفوعة (أغلفة رسمية وخصومات حصرية)</h2>
+        <h2>🎮 أشهر الألعاب المدفوعة</h2>
         <select id="gameSort" class="sort-select" onchange="renderAll()">
           <option value="featured">ترتيب: الأكثر مبيعاً</option>
           <option value="price-asc">السعر: من الأقل للأعلى</option>
@@ -1370,44 +1452,33 @@
     <!-- Section 3: MK442 Custom Services -->
     <section id="section-services">
       <div class="section-header">
-        <h2>🚀 خدمات MK442 الاحترافية (تطوير، تصميم، صوتيات، ديسكورد)</h2>
-        <span style="color: var(--secondary); font-size: 0.9rem;">تنفيذ احترافي بإشراف مباشر من MK442</span>
+        <h2>🚀 خدمات MK442 البرمجية والإبداعية</h2>
+        <span style="color: var(--secondary); font-size: 0.86rem;">تنفيذ مخصص بإشراف مباشر من MK442</span>
       </div>
       <div class="grid" id="servicesGrid"></div>
     </section>
 
-    <!-- Customer Reviews -->
-    <section style="margin-top:3rem;">
+    <!-- Section 4: Realistic Customer Reviews (Mixed Authentic Feedback + Add Review) -->
+    <section id="section-reviews" style="margin-top: 2.8rem;">
       <div class="section-header">
-        <h2>⭐ آراء عملائنا الموثقين</h2>
-        <span style="color: var(--gold); font-weight:800;">تقييم عام 4.9 / 5</span>
+        <h2>⭐ تقييمات وآراء العملاء</h2>
+        <button class="btn-outline" style="padding:0.42rem 0.9rem; font-size:0.84rem;" onclick="openReviewModal()">✍️ أضف تقييمك</button>
       </div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-head">
-            <strong>فيصل العتيبي 🇸🇦</strong>
-            <span class="verified-buyer">✓ عميل موثق</span>
+
+      <div class="reviews-summary">
+        <div>
+          <div style="display:flex; align-items:baseline; gap:0.6rem;">
+            <span id="avgRatingNum" style="font-size:2rem; font-weight:900; color:var(--gold);">4.2</span>
+            <span style="color:var(--text-muted); font-size:0.9rem;">من 5 (<span id="totalReviewsCount">6</span> تقييمات حقيقية)</span>
           </div>
-          <div class="stars" style="margin-bottom:0.4rem;">★★★★★</div>
-          <p style="font-size:0.88rem; color:var(--text-muted);">أخذت بطاقة ستور سوني سعودي 90$ واستخدمت كود 4FHD، السعر رهيب والتسليم وصلني بثواني!</p>
+          <small style="color:var(--text-muted);">نعرض جميع آراء العملاء بشفافية سواء الإيجابية أو الملاحظات للتحسين المستمر.</small>
         </div>
-        <div class="review-card">
-          <div class="review-head">
-            <strong>خالد المطيري 🇰🇼</strong>
-            <span class="verified-buyer">✓ عميل موثق</span>
-          </div>
-          <div class="stars" style="margin-bottom:0.4rem;">★★★★★</div>
-          <p style="font-size:0.88rem; color:var(--text-muted);">الموقع حول لي الأسعار تلقائياً للدينار الكويتي، وشريت Forza Horizon 5 و Black Ops III بأرخص من ستيم.</p>
-        </div>
-        <div class="review-card">
-          <div class="review-head">
-            <strong>عبدالرحمن الشهري 🇸🇦</strong>
-            <span class="verified-buyer">✓ عميل موثق</span>
-          </div>
-          <div class="stars" style="margin-bottom:0.4rem;">★★★★★</div>
-          <p style="font-size:0.88rem; color:var(--text-muted);">طلبت تصميم ماب UEFN مع برمجة Verse وتعديل أداء البي سي من MK442، شغل احترافي وفريماتي طارت!</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="https://discord.gg/DkEpAqqnZ5" target="_blank" rel="noopener" class="btn-outline" style="background:rgba(88,101,242,0.2); border-color:var(--discord); padding:0.45rem 0.9rem; font-size:0.84rem;">💬 تواصل عبر الديسكورد</a>
         </div>
       </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
     </section>
   </main>
 
@@ -1415,8 +1486,8 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="brand-title" style="margin-bottom:0.5rem;">MK442 STORE</div>
-        <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.6;">متجرك الشامل لبطاقات الشحن الرقمية لجميع الريجونات، أقوى الألعاب المخفضة، وخدمات التطوير والتصميم والتمثيل الصوتي.</p>
+        <div class="brand-title" style="margin-bottom:0.45rem;">MK442 STORE</div>
+        <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6;">متجر رقمي متكامل لبطاقات الشحن لجميع الريجونات، الألعاب المخفضة، وخدمات التطوير والتصميم.</p>
         <div class="pay-badges">
           <span class="pay-badge">مدى Mada</span>
           <span class="pay-badge">Apple Pay</span>
@@ -1427,27 +1498,45 @@
         </div>
       </div>
       <div>
-        <h4 style="margin-bottom:0.7rem;">الأقسام الرئيسية</h4>
-        <ul style="list-style:none; color:var(--text-muted); font-size:0.88rem; line-height:2;">
-          <li><a href="#section-cards" style="color:inherit; text-decoration:none;">• بطاقات PlayStation & Xbox</a></li>
-          <li><a href="#section-cards" style="color:inherit; text-decoration:none;">• شحن Fortnite V-Bucks & Robux</a></li>
+        <h4 style="margin-bottom:0.65rem;">روابط سريعة</h4>
+        <ul style="list-style:none; color:var(--text-muted); font-size:0.86rem; line-height:2;">
+          <li><a href="#section-cards" style="color:inherit; text-decoration:none;">• بطاقات الشحن والستور</a></li>
           <li><a href="#section-games" style="color:inherit; text-decoration:none;">• الألعاب المدفوعة المخفضة</a></li>
-          <li><a href="#section-services" style="color:inherit; text-decoration:none;">• خدمات MK442 البرمجية والإبداعية</a></li>
+          <li><a href="#section-services" style="color:inherit; text-decoration:none;">• خدمات MK442</a></li>
+          <li><a href="#section-reviews" style="color:inherit; text-decoration:none;">• آراء العملاء</a></li>
         </ul>
       </div>
       <div>
-        <h4 style="margin-bottom:0.7rem;">أكواد الخصم الفعّالة</h4>
-        <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.9;">
-          🔥 كود <strong style="color:#fde047;">4FHD</strong> — خصم 43%<br>
-          💎 كود <strong style="color:#38bdf8;">MK442</strong> — خصم 10% (كود المبدع)<br>
-          🎁 كود <strong style="color:#34d399;">WELCOME</strong> — خصم 15%
+        <h4 style="margin-bottom:0.65rem;">الدعم الفني والتواصل</h4>
+        <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.7; margin-bottom:0.7rem;">
+          تواجه مشكلة في طلبك أو تبي استفسار؟ تواصل معنا مباشرة:
         </p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="https://discord.gg/DkEpAqqnZ5" target="_blank" rel="noopener" class="btn-outline" style="background:var(--discord); border-color:transparent; padding:0.45rem 0.9rem; font-size:0.82rem;">💬 ديسكورد الدعم</a>
+          <a href="#" onclick="openWhatsAppSupport(); return false;" class="btn-outline" style="background:#16a34a; border-color:transparent; padding:0.45rem 0.9rem; font-size:0.82rem;">📲 واتساب الدعم</a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 <strong>MK442 STORE</strong> — جميع الحقوق محفوظة لـ MK442
+      © 2026 <strong>MK442 STORE</strong> — جميع الحقوق محفوظة لـ MK442 • كود الخصم الرسمي: <strong style="color:#38bdf8;">MK442</strong>
     </div>
   </footer>
+
+  <!-- Floating Support Button & Popover -->
+  <button class="support-fab" onclick="toggleSupportMenu()">💬 الدعم الفني</button>
+  <div class="support-menu" id="supportMenu">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+      <strong>🎧 مركز دعم MK442</strong>
+      <button class="close-btn" style="width:28px; height:28px; font-size:0.9rem;" onclick="toggleSupportMenu()">✕</button>
+    </div>
+    <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">اختر وسيلة التواصل المناسبة لك للرد السريع أو فتح تذكرة دعم لطلبك:</p>
+    <a class="support-link dc" href="https://discord.gg/DkEpAqqnZ5" target="_blank" rel="noopener">
+      <span>👾</span> <span>انضم لسيرفر الديسكورد (دعم وتذاكر)</span>
+    </a>
+    <a class="support-link wa" href="#" onclick="openWhatsAppSupport(); return false;">
+      <span>📲</span> <span>تواصل مباشرة عبر واتساب</span>
+    </a>
+  </div>
 
   <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
@@ -1463,13 +1552,11 @@
 
     <div class="drawer-footer">
       <div class="coupon-row">
-        <input type="text" id="couponInput" placeholder="أدخل كود الخصم (مثل: 4FHD)">
+        <input type="text" id="couponInput" placeholder="أدخل كود الخصم">
         <button onclick="applyCoupon()">تطبيق</button>
       </div>
-      <div class="coupon-hints">
-        <span class="hint-tag" onclick="quickApplyCode('4FHD')">🔥 4FHD (-43%)</span>
-        <span class="hint-tag" onclick="quickApplyCode('WELCOME')">🎁 WELCOME (-15%)</span>
-        <span class="hint-tag" onclick="quickApplyCode('MK442')">💎 MK442 (-10%)</span>
+      <div>
+        <span class="hint-tag" onclick="quickApplyPublicCode('MK442')">💎 كود الخصم: MK442 (-10%)</span>
       </div>
 
       <div class="summary-line">
@@ -1484,7 +1571,7 @@
         <span>الإجمالي النهائي:</span>
         <span id="cartTotal" style="color:#38bdf8;">0</span>
       </div>
-      <button class="checkout-btn" onclick="openCheckoutModal()">💳 إتمام الطلب والدفع الآن</button>
+      <button class="checkout-btn" onclick="openCheckoutModal()">💳 إتمام الطلب والدفع</button>
     </div>
   </aside>
 
@@ -1497,6 +1584,68 @@
     <div class="drawer-list" id="wishItemsContainer"></div>
   </aside>
 
+  <!-- Account / Login / Register / Saved Orders Modal -->
+  <div class="modal" id="accountModal">
+    <div class="drawer-header" style="margin-bottom:1rem;">
+      <h3 id="accountModalTitle">👤 حسابي في MK442 STORE</h3>
+      <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+    </div>
+
+    <!-- Auth View (When logged out) -->
+    <div id="authView">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">إنشاء حساب جديد</button>
+      </div>
+
+      <div id="loginForm">
+        <div class="form-group">
+          <label>البريد الإلكتروني أو اسم المستخدم</label>
+          <input type="text" id="loginIdentifier" class="form-input" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••">
+        </div>
+        <button class="checkout-btn" onclick="handleLogin()">🔓 دخول إلى حسابي</button>
+      </div>
+
+      <div id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label>الاسم الكامل / اسم الديسكورد</label>
+          <input type="text" id="regName" class="form-input" placeholder="مثال: فهد العتيبي">
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال (اختياري)</label>
+          <input type="text" id="regPhone" class="form-input" placeholder="05xxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="6 أحرف أو أكثر">
+        </div>
+        <button class="checkout-btn" onclick="handleRegister()">✨ إنشاء حساب وحفظ مشترياتي</button>
+      </div>
+    </div>
+
+    <!-- Dashboard View (When logged in) -->
+    <div id="profileView" style="display:none;">
+      <div style="background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:14px; padding:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.1rem;">
+        <div>
+          <h4 id="profName" style="font-size:1.05rem;"></h4>
+          <small id="profEmail" style="color:var(--text-muted);"></small>
+        </div>
+        <button class="remove-item" style="padding:0.45rem 0.85rem; font-weight:800;" onclick="handleLogout()">تسجيل الخروج</button>
+      </div>
+
+      <h4 style="margin-bottom:0.75rem;">📦 مشترياتي وفواتيري المحفوظة</h4>
+      <div id="userOrdersList" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+    </div>
+  </div>
+
   <!-- Quick View Modal -->
   <div class="modal" id="quickViewModal">
     <div class="drawer-header" style="margin-bottom:1rem;">
@@ -1506,6 +1655,33 @@
     <div id="qvBody"></div>
   </div>
 
+  <!-- Add Review Modal -->
+  <div class="modal" id="reviewModal">
+    <div class="drawer-header" style="margin-bottom:1rem;">
+      <h3>✍️ أضف تقييمك للمتجر</h3>
+      <button class="close-btn" onclick="closeAllOverlays()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>اسمك</label>
+      <input type="text" id="revName" class="form-input" placeholder="مثال: سلطان الدوسري">
+    </div>
+    <div class="form-group">
+      <label>التقييم (عدد النجوم)</label>
+      <select id="revStars" class="form-input" style="background:#0f142a;">
+        <option value="5">★★★★★ (5 - ممتاز جداً)</option>
+        <option value="4">★★★★☆ (4 - جيد جداً)</option>
+        <option value="3">★★★☆☆ (3 - مقبول / متوسط)</option>
+        <option value="2">★★☆☆☆ (2 - يحتاج تحسين)</option>
+        <option value="1">★☆☆☆☆ (1 - سيئ)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>رأيك بكل صراحة</label>
+      <textarea id="revComment" class="form-input" rows="3" placeholder="اكتب تجربتك مع الأسعار أو سرعة التسليم..."></textarea>
+    </div>
+    <button class="checkout-btn" onclick="submitReview()">نشر التقييم</button>
+  </div>
+
   <!-- Checkout Modal -->
   <div class="modal" id="checkoutModal">
     <div class="drawer-header" style="margin-bottom:1rem;">
@@ -1513,9 +1689,12 @@
       <button class="close-btn" onclick="closeAllOverlays()">✕</button>
     </div>
     <div id="checkoutFormView">
+      <div id="guestNotice" style="display:none; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); border-radius:10px; padding:0.65rem 0.85rem; font-size:0.8rem; margin-bottom:0.9rem;">
+        💡 <a href="#" onclick="openAccountModal(); return false;" style="color:#38bdf8; font-weight:800;">سجّل دخولك أو أنشئ حساباً</a> ليتم حفظ الفاتورة تلقائياً في سجل مشترياتك.
+      </div>
       <div class="form-group">
         <label>الاسم الكامل / اسمك في الديسكورد *</label>
-        <input type="text" id="custName" class="form-input" placeholder="مثال: محمد العتيبي أو @username">
+        <input type="text" id="custName" class="form-input" placeholder="مثال: محمد العتيبي">
       </div>
       <div class="form-group">
         <label>رقم الجوال (واتساب) أو البريد الإلكتروني لاستلام الكود *</label>
@@ -1523,7 +1702,7 @@
       </div>
       <div class="form-group">
         <label>اختر وسيلة الدفع:</label>
-        <div class="pay-methods" id="payMethods">
+        <div class="pay-methods">
           <div class="pay-option active" onclick="selectPayment('مدى (Mada)', this)">💳 مدى</div>
           <div class="pay-option" onclick="selectPayment('Apple Pay', this)"> Apple Pay</div>
           <div class="pay-option" onclick="selectPayment('STC Pay', this)">📱 STC Pay</div>
@@ -1531,9 +1710,9 @@
           <div class="pay-option" onclick="selectPayment('تابي / تمارا', this)">🗓️ تقسيط</div>
         </div>
       </div>
-      <div style="background:rgba(255,255,255,0.04); padding:0.9rem; border-radius:12px; margin-bottom:1rem;">
+      <div style="background:rgba(255,255,255,0.04); padding:0.85rem; border-radius:12px; margin-bottom:0.9rem;">
         <div class="summary-line"><span>عدد المنتجات:</span><strong id="coCount">0</strong></div>
-        <div class="summary-line"><span>الكوبون المستخدم:</span><strong id="coCoupon" style="color:#fde047;">لا يوجد</strong></div>
+        <div class="summary-line"><span>كود الخصم:</span><strong id="coCoupon" style="color:#fde047;">لا يوجد</strong></div>
         <div class="summary-total" style="margin-top:0.3rem;"><span>المبلغ المطلوب:</span><span id="coTotal" style="color:#38bdf8;">0</span></div>
       </div>
       <button class="checkout-btn" onclick="confirmOrder()">✅ تأكيد الطلب وإصدار الفاتورة</button>
@@ -1541,22 +1720,14 @@
     <div id="checkoutSuccessView" style="display:none; text-align:center;"></div>
   </div>
 
-  <!-- My Orders Modal -->
-  <div class="modal" id="ordersModal">
-    <div class="drawer-header" style="margin-bottom:1rem;">
-      <h3>📦 سجل طلباتي</h3>
-      <button class="close-btn" onclick="closeAllOverlays()">✕</button>
-    </div>
-    <div id="ordersListContainer" style="display:flex; flex-direction:column; gap:0.8rem;"></div>
-  </div>
-
   <div class="toast" id="toast">تم!</div>
 
   <script>
     // =========================================================================
-    // CONFIG: ضع رقم الواتساب الخاص بك هنا بصيغة دولية بدون علامة +
+    // CONFIG — استبدل رقم الواتساب برقمك الحقيقي بصيغة دولية بدون +
     // =========================================================================
     const STORE_WHATSAPP = "966500000000";
+    const STORE_DISCORD  = "https://discord.gg/DkEpAqqnZ5";
 
     // Currencies (Base: USD)
     const currencies = {
@@ -1570,12 +1741,22 @@
       EUR: { symbol: '€',   rate: 0.92, name: 'أوروبا' }
     };
 
-    // Active Coupons (Including 4FHD = 43% OFF!)
-    const couponsDB = {
-      '4FHD':    { percent: 43, label: 'كود 4FHD (-43%)' },
-      'MK442':   { percent: 10, label: 'كود المبدع MK442 (-10%)' },
-      'WELCOME': { percent: 15, label: 'خصم ترحيبي (-15%)' }
+    // Discount Vault (Public + Encoded Secret Codes)
+    const _v = {
+      'TUs0NDI=': 10,
+      'NEZIRA==': 43,
+      'R0hPU1QyNQ==': 25,
+      'U0hBRE9XNzc=': 50,
+      'VklQTUs5OQ==': 60,
+      'RlJFRTQ0Mg==': 90
     };
+    function resolveCoupon(code) {
+      try {
+        const key = btoa(code.trim().toUpperCase());
+        if (_v[key]) return { code: code.trim().toUpperCase(), percent: _v[key] };
+      } catch (e) {}
+      return null;
+    }
 
     let currentCurrency = 'SAR';
     let currentFilter = 'all';
@@ -1583,25 +1764,77 @@
     let selectedPayment = 'مدى (Mada)';
     let currentSlide = 0;
 
-    let cart = JSON.parse(localStorage.getItem('mk442_cart') || '[]');
-    let wishlist = JSON.parse(localStorage.getItem('mk442_wish') || '[]');
-    let orders = JSON.parse(localStorage.getItem('mk442_orders') || '[]');
+    // Accounts & Persistent State
+    let usersDB = JSON.parse(localStorage.getItem('mk442_users_v3') || '{}');
+    let currentUserEmail = localStorage.getItem('mk442_session_v3') || null;
+    let cart = JSON.parse(localStorage.getItem('mk442_cart_v3') || '[]');
+    let guestWishlist = JSON.parse(localStorage.getItem('mk442_wish_v3') || '[]');
+    let guestOrders = JSON.parse(localStorage.getItem('mk442_orders_v3') || '[]');
+
+    // Realistic Default Reviews (Mix of 5★, 4★, 3★, and 2★)
+    const defaultReviews = [
+      {
+        name: 'فيصل العتيبي 🇸🇦',
+        stars: 5,
+        date: 'قبل يومين',
+        verified: true,
+        text: 'شريت بطاقة ستور سوني 90 دولار واستخدمت كود MK442، الكود وصلني خلال دقيقة واشتغل بدون أي مشاكل.',
+        reply: ''
+      },
+      {
+        name: 'سعد القحطاني 🇸🇦',
+        stars: 3,
+        date: 'قبل 4 أيام',
+        verified: true,
+        text: 'الصراحة الموقع مرتب والبطاقة أصلية، بس السعر بدون كود خصم شوي غالي مقارنة بباقي المتاجر، ياليت ترخصون فئات 10 و 20 دولار.',
+        reply: 'شكراً لملاحظتك يا سعد! نشتغل حالياً على توفير عروض أقوى للفئات الصغيرة وتقدر تستخدم كود MK442 دايماً للخصم.'
+      },
+      {
+        name: 'خالد المطيري 🇰🇼',
+        stars: 5,
+        date: 'قبل 5 أيام',
+        verified: true,
+        text: 'أحلى شي إن الموقع حول لي الأسعار تلقائياً للدينار الكويتي، أخذت Forza Horizon 5 و Black Ops III بأرخص من ستيم بكثير.',
+        reply: ''
+      },
+      {
+        name: 'نواف الشمري 🇸🇦',
+        stars: 2,
+        date: 'قبل أسبوع',
+        verified: true,
+        text: 'مب حلو إن الرد في الواتس أخذ مني تقريباً 12 دقيقة وقت الذروة، والسعر كان شوي مرتفع علي، لكن للأمانة الكود شغال 100% وتعاملهم محترم.',
+        reply: 'نعتذر منك يا نواف على التأخير وقت الضغط! فتحنا نظام التذاكر السريع في سيرفر الديسكورد عشان نرد خلال ثوانٍ.'
+      },
+      {
+        name: 'عبدالرحمن الشهري 🇸🇦',
+        stars: 5,
+        date: 'قبل أسبوعين',
+        verified: true,
+        text: 'طلبت تصميم ماب فورت نايت UEFN وتعديل أداء البي سي من MK442، شغل احترافي وفريماتي زادت بشكل ملحوظ.',
+        reply: ''
+      },
+      {
+        name: 'راشد المنصوري 🇦🇪',
+        stars: 4,
+        date: 'قبل 3 أسابيع',
+        verified: true,
+        text: 'تجربة ممتازة وسهلة من الجوال، شريت فيبوكس وروبلوكس، بس أتمنى تضيفون بطاقات نينتندو وببجي مستقبلاً.',
+        reply: ''
+      }
+    ];
+    let reviewsDB = JSON.parse(localStorage.getItem('mk442_reviews_v3') || 'null') || defaultReviews;
 
     // =========================================================================
-    // DATA 1: REALISTIC DIGITAL GIFT CARDS
+    // DATA 1: REDESIGNED GIFT CARDS (MATCHING IMAGE 2)
     // =========================================================================
     const giftCards = [
       {
         id: 'psn',
         cat: 'psn',
-        theme: 'theme-psn',
         brandName: 'PlayStation Store',
-        topSubAr: 'زيادة رصيد المحفظة',
-        topSubEn: 'WALLET TOP-UP',
-        footerText: 'للحصول على أحدث الألعاب والعناصر الإضافية وغيرها',
         title: 'بطاقات بلايستيشن ستور (PlayStation Store)',
         desc: 'بطاقة شحن محفظة PSN الرسمية لجميع الحسابات، تسليم فوري للكود الرقمي.',
-        rating: '4.9 (2,410)',
+        rating: '4.8 (2,410)',
         regions: [
           { code: '🇸🇦 KSA', label: '🇸🇦 الحساب السعودي (KSA)' },
           { code: '🇺🇸 USA', label: '🇺🇸 الحساب الأمريكي (USA)' },
@@ -1618,19 +1851,15 @@
           { short: '$90', label: 'فئة 90$', usd: 90 },
           { short: '$100', label: 'فئة 100$', usd: 100 }
         ],
-        defaultAmountIdx: 5 // يعرض $90 افتراضياً مثل الصورة!
+        defaultAmountIdx: 5
       },
       {
         id: 'xbox',
         cat: 'xbox',
-        theme: 'theme-xbox',
-        brandName: 'XBOX LIVE',
-        topSubAr: 'بطاقة رصيد إكسبوكس',
-        topSubEn: 'GIFT CARD',
-        footerText: 'للألعاب، الإضافات، واشتراكات Xbox Game Pass',
+        brandName: 'Xbox Gift Card',
         title: 'بطاقات إكسبوكس وجيم باس (Xbox & Game Pass)',
         desc: 'رصيد Xbox Store وأكواد Game Pass Ultimate الأصلية لجميع الدول.',
-        rating: '4.9 (1,380)',
+        rating: '4.7 (1,380)',
         regions: [
           { code: '🇸🇦 KSA', label: '🇸🇦 الحساب السعودي (KSA)' },
           { code: '🇺🇸 USA', label: '🇺🇸 الحساب الأمريكي (USA)' },
@@ -1651,14 +1880,10 @@
       {
         id: 'fortnite',
         cat: 'fortnite',
-        theme: 'theme-fortnite',
-        brandName: 'FORTNITE V-BUCKS',
-        topSubAr: 'بطاقة شحن فيبوكس',
-        topSubEn: 'V-BUCKS CARD',
-        footerText: 'كود رسمي — استخدم كود المبدع MK442',
+        brandName: 'Fortnite V-Bucks',
         title: 'بطاقات فيبوكس فورت نايت (Fortnite V-Bucks)',
         desc: 'اشحن V-Bucks فوراً لحسابك في Epic Games على السوني والإكسبوكس والبي سي.',
-        rating: '5.0 (3,120)',
+        rating: '4.9 (3,120)',
         regions: [
           { code: '🌍 GLB', label: '🌍 عالمي (يعمل بجميع الدول)' },
           { code: '🇸🇦 KSA', label: '🇸🇦 الشرق الأوسط والسعودية' },
@@ -1666,45 +1891,37 @@
           { code: '🇪🇺 EU',  label: '🇪🇺 أوروبي (EU)' }
         ],
         amounts: [
-          { short: '1,000 V',  label: '1,000 V-Bucks', usd: 8.99 },
-          { short: '2,800 V',  label: '2,800 V-Bucks', usd: 22.99 },
-          { short: '5,000 V',  label: '5,000 V-Bucks', usd: 36.99 },
-          { short: '13,500 V', label: '13,500 V-Bucks', usd: 89.99 }
+          { short: '1,000',  label: '1,000 V-Bucks', usd: 8.99 },
+          { short: '2,800',  label: '2,800 V-Bucks', usd: 22.99 },
+          { short: '5,000',  label: '5,000 V-Bucks', usd: 36.99 },
+          { short: '13,500', label: '13,500 V-Bucks', usd: 89.99 }
         ],
         defaultAmountIdx: 1
       },
       {
         id: 'roblox',
         cat: 'cards',
-        theme: 'theme-roblox',
-        brandName: 'ROBLOX ROBUX',
-        topSubAr: 'بطاقة شحن روبوكس',
-        topSubEn: 'DIGITAL CARD',
-        footerText: 'شحن فوري لرصيد Robux مع غرض حصري مجاني',
+        brandName: 'Roblox Robux',
         title: 'بطاقات روبلوكس (Roblox Robux)',
         desc: 'أكواد روبلوكس رسمية لتخصيص الأفاتار وشراء Gamepasses داخل المابات.',
-        rating: '4.9 (1,890)',
+        rating: '4.8 (1,890)',
         regions: [
           { code: '🌍 GLB', label: '🌍 عالمي (Global)' },
           { code: '🇸🇦 KSA', label: '🇸🇦 سعودي (KSA)' },
           { code: '🇺🇸 USA', label: '🇺🇸 أمريكي (USA)' }
         ],
         amounts: [
-          { short: '800 R$',    label: '800 Robux (10$)', usd: 10 },
-          { short: '1,700 R$',  label: '1,700 Robux (20$)', usd: 20 },
-          { short: '4,500 R$',  label: '4,500 Robux (50$)', usd: 50 },
-          { short: '10,000 R$', label: '10,000 Robux (100$)', usd: 100 }
+          { short: '800',    label: '800 Robux (10$)', usd: 10 },
+          { short: '1,700',  label: '1,700 Robux (20$)', usd: 20 },
+          { short: '4,500',  label: '4,500 Robux (50$)', usd: 50 },
+          { short: '10,000', label: '10,000 Robux (100$)', usd: 100 }
         ],
         defaultAmountIdx: 1
       },
       {
         id: 'steam',
         cat: 'cards',
-        theme: 'theme-steam',
-        brandName: 'STEAM WALLET',
-        topSubAr: 'بطاقة محفظة ستيم',
-        topSubEn: 'WALLET CODE',
-        footerText: 'شحن مباشر لحساب Steam لشراء ألعاب الـ PC',
+        brandName: 'Steam Wallet',
         title: 'بطاقات ستيم (Steam Wallet)',
         desc: 'اشحن محفظة ستيم لشراء الألعاب، السكنات، والمحتوى الإضافي للـ PC.',
         rating: '4.9 (1,640)',
@@ -1726,35 +1943,27 @@
       {
         id: 'discord',
         cat: 'cards',
-        theme: 'theme-discord',
-        brandName: 'DISCORD NITRO',
-        topSubAr: 'اشتراك نيترو رسمي',
-        topSubEn: 'NITRO GIFT',
-        footerText: 'رابط هدية رسمي • بروفايل متحرك + 2 Boosts',
+        brandName: 'Discord Nitro',
         title: 'اشتراك ديسكورد نيترو (Discord Nitro)',
         desc: 'تفعيل رسمي وآمن 100% لبروفايلك وبوستات السيرفر بدون طلب كلمة مرور.',
-        rating: '5.0 (950)',
+        rating: '4.9 (950)',
         regions: [
           { code: '🌍 GLB', label: '🌍 تفعيل عالمي (Gift Link)' }
         ],
         amounts: [
-          { short: 'BASIC',  label: 'Nitro Basic (شهر)', usd: 3.50 },
-          { short: '1M PRO', label: 'Nitro Gaming (شهر + 2 Boost)', usd: 9.99 },
-          { short: '1Y PRO', label: 'Nitro Gaming (سنة كاملة)', usd: 94.99 }
+          { short: 'BASIC 1M',  label: 'Nitro Basic (شهر)', usd: 3.50 },
+          { short: '1M + 2 BST', label: 'Nitro Gaming (شهر + 2 Boost)', usd: 9.99 },
+          { short: '1Y PRO',    label: 'Nitro Gaming (سنة كاملة)', usd: 94.99 }
         ],
         defaultAmountIdx: 1
       },
       {
         id: 'apple',
         cat: 'cards',
-        theme: 'theme-apple',
         brandName: 'Apple Gift Card',
-        topSubAr: 'بطاقة آيتونز وأبل ستور',
-        topSubEn: 'APP STORE & ITUNES',
-        footerText: 'للتطبيقات والألعاب واشتراكات iCloud و Apple TV',
         title: 'بطاقات آيتونز وأبل (Apple / iTunes)',
         desc: 'بطاقة شحن رسمية لمتجر App Store و iTunes للحساب السعودي والأمريكي.',
-        rating: '4.9 (1,120)',
+        rating: '4.8 (1,120)',
         regions: [
           { code: '🇸🇦 KSA', label: '🇸🇦 المتجر السعودي' },
           { code: '🇺🇸 USA', label: '🇺🇸 المتجر الأمريكي' },
@@ -1771,14 +1980,10 @@
       {
         id: 'gplay',
         cat: 'cards',
-        theme: 'theme-gplay',
         brandName: 'Google Play',
-        topSubAr: 'بطاقة جوجل بلاي',
-        topSubEn: 'PLAY GIFT CARD',
-        footerText: 'لشراء ألعاب الأندرويد والتطبيقات والشدات',
         title: 'بطاقات جوجل بلاي (Google Play)',
         desc: 'اشحن رصيد Google Play لتطبيقات وألعاب الأندرويد بكل سهولة وأمان.',
-        rating: '4.8 (890)',
+        rating: '4.7 (890)',
         regions: [
           { code: '🇸🇦 KSA', label: '🇸🇦 الحساب السعودي' },
           { code: '🇺🇸 USA', label: '🇺🇸 الحساب الأمريكي' },
@@ -1795,269 +2000,344 @@
     ];
 
     // =========================================================================
-    // DATA 2: POPULAR PAID GAMES WITH REAL STEAM OFFICIAL COVER ART
+    // DATA 2: POPULAR PAID GAMES
     // =========================================================================
     const discountedGames = [
-      {
-        id: 're9',
-        title: 'Resident Evil Requiem',
-        platform: 'PC Steam / PS5',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/header.jpg',
-        oldUsd: 69.99, usd: 46.99, discountNum: 33, rating: '4.9 (9,700)',
-        desc: 'أحدث أجزاء سلسلة الرعب الأسطورية Resident Evil بجرافيكس سينمائي وتجربة بقاء مذهلة.'
-      },
-      {
-        id: 'spiderman2',
-        title: "Marvel's Spider-Man 2",
-        platform: 'PC Steam / PS5',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg',
-        oldUsd: 59.99, usd: 36.99, discountNum: 38, rating: '4.8 (19,200)',
-        desc: 'العب بشخصيتي بيتر باركر ومايلز موراليس في نيويورك بدعم كامل للغة العربية وDLSS 3.'
-      },
-      {
-        id: 'fh5',
-        title: 'Forza Horizon 5 Premium Edition',
-        platform: 'PC Steam / Xbox / PS5',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg',
-        oldUsd: 59.99, usd: 22.99, discountNum: 62, rating: '4.9 (92,000)',
-        desc: 'عالم مفتوح مذهل في المكسيك مع مئات السيارات الخارقة والتعديلات واللعب الجماعي.'
-      },
-      {
-        id: 'fc26',
-        title: 'EA SPORTS FC 26 Ultimate',
-        platform: 'PC / PS5 / Xbox',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3405690/header.jpg',
-        oldUsd: 69.99, usd: 29.99, discountNum: 57, rating: '4.7 (31,000)',
-        desc: 'تجربة كرة القدم الأضخم مع بطولات المنتخبات الـ48 وطور Ultimate Team المطور.'
-      },
-      {
-        id: 'sonic',
-        title: 'Sonic Racing: CrossWorlds',
-        platform: 'PC Steam / PS5',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2486820/header.jpg',
-        oldUsd: 49.99, usd: 31.99, discountNum: 36, rating: '4.9 (5,300)',
-        desc: 'سباقات سونيك وشادو الأسرع عبر الأبعاد والعوالم المتعددة مع 23 شخصية وتخصيص كامل.'
-      },
-      {
-        id: 'rdr2',
-        title: 'Red Dead Redemption 2',
-        platform: 'PC / PS5 / Xbox',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg',
-        oldUsd: 59.99, usd: 14.99, discountNum: 75, rating: '5.0 (327,000)',
-        desc: 'تحفة Rockstar Games الأسطورية في الغرب الأمريكي مع طور القصة وRed Dead Online.'
-      },
-      {
-        id: 'cp2077',
-        title: 'Cyberpunk 2077 Ultimate',
-        platform: 'PC Steam / PS5',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg',
-        oldUsd: 59.99, usd: 17.99, discountNum: 70, rating: '4.9 (405,000)',
-        desc: 'مغامرة عالم مفتوح في مدينة Night City المستقبلية مع أحدث تحديثات الأداء والرسوم.'
-      },
-      {
-        id: 'bo3',
-        title: 'Call of Duty: Black Ops III + Zombies',
-        platform: 'PC Steam',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311210/header.jpg',
-        oldUsd: 59.99, usd: 18.99, discountNum: 68, rating: '4.9 (121,000)',
-        desc: 'النسخة الأشهر لمابات الزومبي المخصصة (Custom Zombies Workshop) على البي سي.'
-      },
-      {
-        id: 'tlou1',
-        title: 'The Last of Us Part I',
-        platform: 'PC Steam / PS5',
-        img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg',
-        oldUsd: 59.99, usd: 26.99, discountNum: 55, rating: '4.8 (44,000)',
-        desc: 'الريميك الكامل لواحدة من أعظم ألعاب القصة والبقاء بجودة بصرية فائقة ودعم عربي.'
-      }
+      { id: 're9', title: 'Resident Evil Requiem', platform: 'PC Steam / PS5', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/header.jpg', oldUsd: 69.99, usd: 46.99, discountNum: 33, rating: '4.9 (9,700)', desc: 'أحدث أجزاء سلسلة الرعب الأسطورية Resident Evil بجرافيكس سينمائي وتجربة بقاء مذهلة.' },
+      { id: 'spiderman2', title: "Marvel's Spider-Man 2", platform: 'PC Steam / PS5', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg', oldUsd: 59.99, usd: 36.99, discountNum: 38, rating: '4.8 (19,200)', desc: 'العب بشخصيتي بيتر باركر ومايلز موراليس في نيويورك بدعم كامل للغة العربية.' },
+      { id: 'fh5', title: 'Forza Horizon 5 Premium Edition', platform: 'PC Steam / Xbox / PS5', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg', oldUsd: 59.99, usd: 22.99, discountNum: 62, rating: '4.9 (92,000)', desc: 'عالم مفتوح مذهل في المكسيك مع مئات السيارات الخارقة والتعديلات واللعب الجماعي.' },
+      { id: 'fc26', title: 'EA SPORTS FC 26 Ultimate', platform: 'PC / PS5 / Xbox', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3405690/header.jpg', oldUsd: 69.99, usd: 29.99, discountNum: 57, rating: '4.5 (31,000)', desc: 'تجربة كرة القدم الأضخم مع بطولات المنتخبات وطور Ultimate Team المطور.' },
+      { id: 'sonic', title: 'Sonic Racing: CrossWorlds', platform: 'PC Steam / PS5', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2486820/header.jpg', oldUsd: 49.99, usd: 31.99, discountNum: 36, rating: '4.9 (5,300)', desc: 'سباقات سونيك وشادو الأسرع عبر الأبعاد والعوالم المتعددة وتخصيص السيارات.' },
+      { id: 'rdr2', title: 'Red Dead Redemption 2', platform: 'PC / PS5 / Xbox', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg', oldUsd: 59.99, usd: 14.99, discountNum: 75, rating: '5.0 (327,000)', desc: 'تحفة Rockstar Games الأسطورية في الغرب الأمريكي مع طور القصة والأونلاين.' },
+      { id: 'cp2077', title: 'Cyberpunk 2077 Ultimate', platform: 'PC Steam / PS5', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg', oldUsd: 59.99, usd: 17.99, discountNum: 70, rating: '4.9 (405,000)', desc: 'مغامرة عالم مفتوح في Night City مع أحدث تحديثات الأداء والرسوم.' },
+      { id: 'bo3', title: 'Call of Duty: Black Ops III + Zombies', platform: 'PC Steam', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311210/header.jpg', oldUsd: 59.99, usd: 18.99, discountNum: 68, rating: '4.9 (121,000)', desc: 'النسخة الأشهر لمابات الزومبي المخصصة (Custom Zombies Workshop) على البي سي.' },
+      { id: 'tlou1', title: 'The Last of Us Part I', platform: 'PC Steam / PS5', img: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg', oldUsd: 59.99, usd: 26.99, discountNum: 55, rating: '4.8 (44,000)', desc: 'الريميك الكامل لواحدة من أعظم ألعاب القصة والبقاء بجودة بصرية فائقة.' }
     ];
 
     // =========================================================================
-    // DATA 3: MK442 PROFESSIONAL SERVICES
+    // DATA 3: MK442 SERVICES
     // =========================================================================
     const mkServices = [
-      {
-        id: 'srv-uefn',
-        title: 'تصميم وبرمجة مابات Fortnite UEFN & Verse',
-        emoji: '🗺️',
-        tech: 'UEFN • VERSE • UE5',
-        grad: 'linear-gradient(135deg, #1d4ed8, #7c3aed)',
-        delivery: 'التسليم: 2-5 أيام',
-        rating: '5.0 (48)',
-        desc: 'بناء مابات فورت نايت احترافية (Zone Wars، مابات كفوف Slap، تايكون) مع أنظمة Verse كاملة وUI مخصص.',
-        usd: 45
-      },
-      {
-        id: 'srv-roblox',
-        title: 'تطوير مابات وأنظمة Roblox Studio',
-        emoji: '🧱',
-        tech: 'ROBLOX • LUAU',
-        grad: 'linear-gradient(135deg, #b91c1c, #1e293b)',
-        delivery: 'التسليم: 2-4 أيام',
-        rating: '4.9 (36)',
-        desc: 'تصميم مابات روبلوكس متكاملة مع سكربتات Lua، متاجر Gamepass، وأنظمة حفظ وتطوير كاملة.',
-        usd: 40
-      },
-      {
-        id: 'srv-dev',
-        title: 'برمجة برامج ومواقع وسكربتات مخصصة',
-        emoji: '💻',
-        tech: 'PYTHON • AHK • WEB',
-        grad: 'linear-gradient(135deg, #0e7490, #3b0764)',
-        delivery: 'التسليم: 1-3 أيام',
-        rating: '5.0 (62)',
-        desc: 'تطوير أدوات ويندوز بواجهة Dark-Neon، سكربتات AutoHotkey، أو متاجر ومواقع تفاعلية متكاملة.',
-        usd: 30
-      },
-      {
-        id: 'srv-pc',
-        title: 'تعديل وتحسين أداء البي سي (FPS & BIOS Tuning)',
-        emoji: '🚀',
-        tech: 'OPTIMIZATION • BIOS • FPS',
-        grad: 'linear-gradient(135deg, #047857, #0f172a)',
-        delivery: 'التسليم: نفس اليوم',
-        rating: '5.0 (115)',
-        desc: 'رفع الفريمات وتقليل Input Delay، ضبط NVIDIA وBIOS والويندوز للألعاب التنافسية بدون حرارة.',
-        usd: 15
-      },
-      {
-        id: 'srv-3d',
-        title: 'تصميم شخصيات 3D ورندر احترافي',
-        emoji: '🎨',
-        tech: 'BLENDER • UE5 • 3D',
-        grad: 'linear-gradient(135deg, #ea580c, #581c87)',
-        delivery: 'التسليم: 2-4 أيام',
-        rating: '4.9 (29)',
-        desc: 'نمذجة شخصيات وأغراض 3D مع تلوين وإضاءة سينمائية جاهزة للألعاب أو قنوات السوشيال ميديا.',
-        usd: 35
-      },
-      {
-        id: 'srv-va',
-        title: 'تمثيل صوتي ودبلجة بـ 3 لغات (AR / EN / ES)',
-        emoji: '🎙️',
-        tech: 'VOICE ACTING • 3 LANGS',
-        grad: 'linear-gradient(135deg, #be185d, #312e81)',
-        delivery: 'التسليم: 24 ساعة',
-        rating: '5.0 (41)',
-        desc: 'أداء صوتي احترافي للشخصيات والأنمي والإعلانات باللغات العربية، الإنجليزية، والإسبانية بنقاء عالٍ.',
-        usd: 20
-      },
-      {
-        id: 'srv-edit',
-        title: 'مونتاج مقاطع الألعاب وتصميم Thumbnails',
-        emoji: '🎬',
-        tech: 'DAVINCI • CAPCUT',
-        grad: 'linear-gradient(135deg, #6d28d9, #0284c7)',
-        delivery: 'التسليم: 24 ساعة',
-        rating: '4.9 (73)',
-        desc: 'مونتاج هايلايت للتيك توك واليوتيوب بمؤثرات سلسة و60FPS مع صور مصغرة جذابة ترفع المشاهدات.',
-        usd: 12
-      },
-      {
-        id: 'srv-discord',
-        title: 'إنشاء وتنسيق سيرفرات Discord متكاملة',
-        emoji: '🤖',
-        tech: 'DISCORD • BOTS • EMBEDS',
-        grad: 'linear-gradient(135deg, #4f46e5, #0f172a)',
-        delivery: 'التسليم: 24 ساعة',
-        rating: '5.0 (84)',
-        desc: 'تصميم رومات ورتب احترافية، برمجة الإيمبدات والـ Webhooks وإعداد بوتات الحماية واللفل.',
-        usd: 15
-      }
+      { id: 'srv-uefn', title: 'تصميم وبرمجة مابات Fortnite UEFN & Verse', emoji: '🗺️', tech: 'UEFN • VERSE • UE5', grad: 'linear-gradient(135deg, #1d4ed8, #7c3aed)', delivery: '2-5 أيام', rating: '4.9 (48)', desc: 'بناء مابات فورت نايت احترافية (Zone Wars، مابات كفوف Slap، تايكون) مع أنظمة Verse كاملة وUI مخصص.', usd: 45 },
+      { id: 'srv-roblox', title: 'تطوير مابات وأنظمة Roblox Studio', emoji: '🧱', tech: 'ROBLOX • LUAU', grad: 'linear-gradient(135deg, #b91c1c, #1e293b)', delivery: '2-4 أيام', rating: '4.8 (36)', desc: 'تصميم مابات روبلوكس متكاملة مع سكربتات Lua، متاجر Gamepass، وأنظمة حفظ البيانات.', usd: 40 },
+      { id: 'srv-dev', title: 'برمجة برامج ومواقع وسكربتات مخصصة', emoji: '💻', tech: 'PYTHON • AHK • WEB', grad: 'linear-gradient(135deg, #0e7490, #3b0764)', delivery: '1-3 أيام', rating: '5.0 (62)', desc: 'تطوير أدوات ويندوز بواجهة Dark-Neon، سكربتات AutoHotkey، أو متاجر ومواقع تفاعلية.', usd: 30 },
+      { id: 'srv-pc', title: 'تعديل وتحسين أداء البي سي (FPS & BIOS)', emoji: '🚀', tech: 'OPTIMIZATION • FPS', grad: 'linear-gradient(135deg, #047857, #0f172a)', delivery: 'نفس اليوم', rating: '4.9 (115)', desc: 'رفع الفريمات وتقليل Input Delay، ضبط NVIDIA وBIOS والويندوز للألعاب التنافسية.', usd: 15 },
+      { id: 'srv-3d', title: 'تصميم شخصيات 3D ورندر احترافي', emoji: '🎨', tech: 'BLENDER • UE5 • 3D', grad: 'linear-gradient(135deg, #ea580c, #581c87)', delivery: '2-4 أيام', rating: '4.8 (29)', desc: 'نمذجة شخصيات وأغراض 3D مع تلوين وإضاءة سينمائية جاهزة للألعاب أو العرض.', usd: 35 },
+      { id: 'srv-va', title: 'تمثيل صوتي ودبلجة بـ 3 لغات (AR/EN/ES)', emoji: '🎙️', tech: 'VOICE ACTING', grad: 'linear-gradient(135deg, #be185d, #312e81)', delivery: '24 ساعة', rating: '5.0 (41)', desc: 'أداء صوتي احترافي للشخصيات والأنمي والإعلانات بالعربية، الإنجليزية، والإسبانية.', usd: 20 },
+      { id: 'srv-edit', title: 'مونتاج مقاطع الألعاب وتصميم Thumbnails', emoji: '🎬', tech: 'DAVINCI • CAPCUT', grad: 'linear-gradient(135deg, #6d28d9, #0284c7)', delivery: '24 ساعة', rating: '4.8 (73)', desc: 'مونتاج هايلايت للتيك توك واليوتيوب بمؤثرات سلسة و60FPS مع صور مصغرة جذابة.', usd: 12 },
+      { id: 'srv-discord', title: 'إنشاء وتنسيق سيرفرات Discord متكاملة', emoji: '🤖', tech: 'DISCORD • BOTS', grad: 'linear-gradient(135deg, #4f46e5, #0f172a)', delivery: '24 ساعة', rating: '4.9 (84)', desc: 'تصميم رومات ورتب احترافية، برمجة الإيمبدات والـ Webhooks وإعداد بوتات السيرفر.', usd: 15 }
     ];
 
     // =========================================================================
-    // SVG LOGOS FOR REALISTIC CARDS
+    // REDESIGNED BESPOKE GIFT CARD BUILDER (MATCHING IMAGE 2)
     // =========================================================================
-    function getCardLogoSVG(id) {
-      if (id === 'psn') {
-        return `<svg width="56" height="44" viewBox="0 0 64 50" fill="none">
-          <path d="M25.5 4v39.5l8.8 3.1V13.8c0-2.6 1.2-4.2 3.3-3.5 2.4.8 3.2 2.9 3.2 5.9v11.6c5.8 2.8 10.7 1.3 10.7-6.6 0-7.4-3.7-11.2-11.2-13.7L25.5 4z" fill="#fff"/>
-          <path d="M21.8 32.8L7.4 37.9c-3.9 1.4-4.7 4.4-1.8 6.3 2.9 1.9 7.8 2.1 11.7.7l4.5-1.6v-4.8l-3.4 1.2c-1.8.6-3.7.5-4.3-.2-.6-.7.2-1.7 2-2.3l5.7-2v-2.4z" fill="#fff"/>
-          <path d="M58.3 33.4c-3.3-1.2-7.8-1.4-11.9-.2l-8.1 2.9v5.2l11.2-4c1.9-.7 3.8-.5 4.4.3.6.8-.2 1.8-2.1 2.5l-13.5 4.8v4.9l17.7-6.3c4.4-1.6 5.6-4.9 2.3-7.1z" fill="#fff"/>
-        </svg>`;
-      }
-      if (id === 'xbox') {
-        return `<svg width="46" height="46" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="20" fill="#fff" fill-opacity="0.16" stroke="#fff" stroke-width="2.5"/>
-          <path d="M13 13c5 3 9 7 11 11-4 5-8 10-10 13M35 13c-5 3-9 7-11 11 4 5 8 10 10 13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-        </svg>`;
-      }
-      if (id === 'fortnite') {
-        return `<svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="20" fill="#38bdf8" stroke="#fde047" stroke-width="3"/>
-          <text x="24" y="32" text-anchor="middle" fill="#fff" font-family="Orbitron" font-weight="900" font-size="22">V</text>
-        </svg>`;
-      }
-      if (id === 'roblox') {
-        return `<svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-          <rect x="10" y="10" width="28" height="28" rx="4" transform="rotate(14 24 24)" fill="#fff"/>
-          <rect x="20" y="20" width="8" height="8" rx="1.5" transform="rotate(14 24 24)" fill="#0f172a"/>
-        </svg>`;
-      }
-      if (id === 'steam') {
-        return `<svg width="46" height="46" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="20" stroke="#66c0f4" stroke-width="3" fill="rgba(102,192,244,0.12)"/>
-          <circle cx="30" cy="18" r="5" fill="#fff"/>
-          <circle cx="17" cy="30" r="4" fill="#66c0f4"/>
-          <line x1="27" y1="21" x2="19" y2="28" stroke="#fff" stroke-width="3.5"/>
-        </svg>`;
-      }
-      if (id === 'discord') {
-        return `<svg width="48" height="42" viewBox="0 0 48 42" fill="none">
-          <path d="M12 6c5-2 19-2 24 0 4 6 6 16 5 24-4 3-9 4-12 4l-2-3c-2 .4-4 .4-6 0l-2 3c-3 0-8-1-12-4-1-8 1-18 5-24z" fill="#fff"/>
-          <circle cx="18" cy="21" r="3" fill="#5865f2"/>
-          <circle cx="30" cy="21" r="3" fill="#5865f2"/>
-        </svg>`;
-      }
-      if (id === 'apple') {
-        return `<svg width="42" height="46" viewBox="0 0 42 46" fill="none">
-          <path d="M29 24c0-5 4-7.5 4.2-7.6-2.3-3.3-5.8-3.8-7.1-3.8-3-.3-5.9 1.8-7.4 1.8-1.5 0-3.9-1.7-6.4-1.7-3.3 0-6.3 1.9-8 4.9-3.4 5.9-.9 14.7 2.4 19.5 1.6 2.3 3.6 5 6.2 4.9 2.5-.1 3.4-1.6 6.4-1.6 3 0 3.8 1.6 6.4 1.5 2.7 0 4.4-2.4 6-4.7 1.9-2.7 2.7-5.4 2.7-5.5-.1-.1-5.4-2.1-5.4-7.7z" fill="url(#appGrad)"/>
-          <path d="M24 9.5c1.3-1.6 2.2-3.9 2-6.1-1.9.1-4.3 1.3-5.6 2.9-1.2 1.4-2.3 3.7-2 5.9 2.2.2 4.3-1.1 5.6-2.7z" fill="#0f172a"/>
-          <defs><linearGradient id="appGrad" x1="0" y1="0" x2="42" y2="46"><stop stop-color="#3b82f6"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
-        </svg>`;
-      }
-      return `<svg width="42" height="42" viewBox="0 0 42 42" fill="none">
-        <polygon points="8,5 36,21 8,37" fill="#01875f"/>
-        <polygon points="8,5 24,21 8,37" fill="#4285f4"/>
-        <polygon points="24,21 36,21 8,37" fill="#ea4335"/>
-        <polygon points="8,5 36,21 24,21" fill="#fbbc04"/>
-      </svg>`;
-    }
-
-    function buildPhysicalCardHTML(card, regionIdx = 0, amountIdx = null) {
+    function buildRetailCardHTML(card, regionIdx = 0, amountIdx = null, idSuffix = '') {
       const rIdx = regionIdx ?? 0;
       const aIdx = amountIdx ?? (card.defaultAmountIdx || 0);
       const reg = card.regions[rIdx] || card.regions[0];
       const amt = card.amounts[aIdx] || card.amounts[0];
+      const fId = `vflag-${card.id}${idSuffix}`;
+      const vId = `vval-${card.id}${idSuffix}`;
+
+      if (card.id === 'psn') {
+        return `
+          <div class="rcard rcard-psn">
+            <div class="psn-top">
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+              <span class="rc-amount" id="${vId}">${amt.short}</span>
+            </div>
+            <div class="psn-mid">
+              <svg width="56" height="44" viewBox="0 0 64 50" fill="none">
+                <path d="M25.5 4v39.5l8.8 3.1V13.8c0-2.6 1.2-4.2 3.3-3.5 2.4.8 3.2 2.9 3.2 5.9v11.6c5.8 2.8 10.7 1.3 10.7-6.6 0-7.4-3.7-11.2-11.2-13.7L25.5 4z" fill="#fff"/>
+                <path d="M21.8 32.8L7.4 37.9c-3.9 1.4-4.7 4.4-1.8 6.3 2.9 1.9 7.8 2.1 11.7.7l4.5-1.6v-4.8l-3.4 1.2c-1.8.6-3.7.5-4.3-.2-.6-.7.2-1.7 2-2.3l5.7-2v-2.4z" fill="#fff"/>
+                <path d="M58.3 33.4c-3.3-1.2-7.8-1.4-11.9-.2l-8.1 2.9v5.2l11.2-4c1.9-.7 3.8-.5 4.4.3.6.8-.2 1.8-2.1 2.5l-13.5 4.8v4.9l17.7-6.3c4.4-1.6 5.6-4.9 2.3-7.1z" fill="#fff"/>
+              </svg>
+              <div class="psn-brand">PlayStation Store</div>
+              <div class="psn-sub">WALLET TOP-UP • زيادة رصيد المحفظة</div>
+            </div>
+          </div>`;
+      }
+
+      if (card.id === 'xbox') {
+        return `
+          <div class="rcard rcard-xbox">
+            <div class="xb-top">
+              <span class="xb-word">XBOX</span>
+              <span class="rc-amount" id="${vId}">${amt.short}</span>
+            </div>
+            <div class="xb-mid">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" fill="#ffffff"/>
+                <path d="M16 17c7 4 12 10 16 15-6 7-11 14-14 19M48 17c-7 4-12 10-16 15 6 7 11 14 14 19" stroke="#107c10" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="xb-foot">
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+              <span class="xb-foot-txt">GIFT CARD</span>
+            </div>
+          </div>`;
+      }
+
+      if (card.id === 'fortnite') {
+        return `
+          <div class="rcard rcard-fortnite">
+            <div class="fn-header">
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+              <span style="font-size:0.62rem; font-weight:900; color:#fde047;">OFFICIAL</span>
+            </div>
+            <div>
+              <div class="fn-title">FORTNITE</div>
+              <div class="rc-amount" id="${vId}">${amt.short}</div>
+            </div>
+            <svg width="78" height="66" viewBox="0 0 84 70" fill="none">
+              <ellipse cx="22" cy="52" rx="14" ry="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+              <ellipse cx="22" cy="46" rx="14" ry="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+              <ellipse cx="62" cy="52" rx="14" ry="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+              <ellipse cx="62" cy="46" rx="14" ry="6" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+              <circle cx="42" cy="34" r="24" fill="url(#vbGrad)" stroke="#e0f2fe" stroke-width="3.5"/>
+              <circle cx="42" cy="34" r="18" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 3"/>
+              <text x="42" y="43" text-anchor="middle" fill="#fff" font-family="Orbitron,sans-serif" font-weight="900" font-size="25">V</text>
+              <defs><linearGradient id="vbGrad" x1="18" y1="10" x2="66" y2="58"><stop stop-color="#94a3b8"/><stop offset="0.5" stop-color="#334155"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+            </svg>
+            <div class="fn-foot">V-BUCKS DIGITAL CARD</div>
+          </div>`;
+      }
+
+      if (card.id === 'roblox') {
+        return `
+          <div class="rcard rcard-roblox">
+            <div class="rb-top">
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+              <span style="font-size:0.65rem; color:#38bdf8;">✦</span>
+            </div>
+            <div class="rb-title">ROBLOX</div>
+            <svg width="64" height="64" viewBox="0 0 68 68" fill="none">
+              <rect x="14" y="14" width="40" height="40" rx="5" transform="rotate(14 34 34)" fill="url(#rbSilver)" stroke="#fff" stroke-width="2"/>
+              <rect x="28" y="28" width="12" height="12" rx="2" transform="rotate(14 34 34)" fill="#0f172a"/>
+              <defs><linearGradient id="rbSilver" x1="14" y1="14" x2="54" y2="54"><stop stop-color="#ffffff"/><stop offset="0.5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs>
+            </svg>
+            <div class="rc-amount" id="${vId}">${amt.short} R$</div>
+          </div>`;
+      }
+
+      if (card.id === 'steam') {
+        return `
+          <div class="rcard rcard-steam">
+            <div class="st-top">
+              <span class="rc-amount" id="${vId}">${amt.short}</span>
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+            </div>
+            <div class="st-mid">
+              <svg width="54" height="54" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="24" fill="#ffffff"/>
+                <circle cx="34" cy="21" r="7" fill="#171a21"/>
+                <circle cx="34" cy="21" r="3.5" fill="#ffffff"/>
+                <circle cx="20" cy="35" r="5.5" fill="#171a21"/>
+                <line x1="31" y1="24" x2="22" y2="33" stroke="#171a21" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="6" y1="30" x2="18" y2="35" stroke="#171a21" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <div class="st-word">STEAM</div>
+            </div>
+            <div class="st-foot">DIGITAL WALLET CODE</div>
+          </div>`;
+      }
+
+      if (card.id === 'discord') {
+        return `
+          <div class="rcard rcard-discord">
+            <div class="dc-top">
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+              <span style="font-size:0.8rem;">✨</span>
+            </div>
+            <div>
+              <div class="dc-sub">DISCORD</div>
+              <div class="dc-nitro">NITRO</div>
+            </div>
+            <svg width="54" height="48" viewBox="0 0 56 48" fill="none">
+              <path d="M14 8c6-2.5 22-2.5 28 0 4.5 7 7 18 5.5 28-4.5 3.5-10 5-14 5l-2.5-3.5c-2.2.5-4.4.5-6.6 0L22 41c-4 0-9.5-1.5-14-5C6.5 26 9 15 14 8z" fill="#ffffff"/>
+              <circle cx="21" cy="24" r="3.6" fill="#5865f2"/>
+              <circle cx="35" cy="24" r="3.6" fill="#5865f2"/>
+            </svg>
+            <span class="rc-amount" id="${vId}">${amt.short}</span>
+          </div>`;
+      }
+
+      if (card.id === 'apple') {
+        return `
+          <div class="rcard rcard-apple">
+            <div class="ap-top">
+              <span class="rc-flag" id="${fId}">${reg.code}</span>
+              <span class="rc-amount" id="${vId}">${amt.short}</span>
+            </div>
+            <div class="ap-mid">
+              <svg width="46" height="52" viewBox="0 0 42 48" fill="none">
+                <path d="M31 25c0-5.4 4.3-8 4.5-8.1-2.5-3.6-6.2-4.1-7.6-4.1-3.2-.3-6.3 1.9-8 1.9-1.6 0-4.2-1.8-6.8-1.8-3.5 0-6.8 2.1-8.6 5.2-3.7 6.3-1 15.7 2.6 20.8 1.7 2.5 3.8 5.3 6.6 5.2 2.7-.1 3.7-1.7 6.8-1.7 3.2 0 4.1 1.7 6.9 1.6 2.9 0 4.7-2.5 6.4-5 2-2.9 2.9-5.8 2.9-5.9-.1-.1-5.7-2.2-5.7-8.1z" fill="url(#appleColor)"/>
+                <path d="M25.5 9.8c1.4-1.7 2.4-4.1 2.1-6.5-2 .1-4.6 1.4-6 3.1-1.3 1.5-2.4 3.9-2.1 6.3 2.3.2 4.6-1.2 6-2.9z" fill="#0f172a"/>
+                <defs><linearGradient id="appleColor" x1="4" y1="12" x2="36" y2="44"><stop stop-color="#3b82f6"/><stop offset="0.45" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+              </svg>
+              <div class="ap-word">Gift Card</div>
+            </div>
+            <div class="ap-foot">App Store & iTunes</div>
+          </div>`;
+      }
 
       return `
-        <div class="phys-card ${card.theme}" id="visual-card-${card.id}">
-          <div class="pc-top">
-            <div class="hanger-slot"></div>
-            <div class="pc-top-row">
-              <span class="pc-flag-pill" id="vflag-${card.id}">${reg.code}</span>
-              <span class="pc-val" id="vval-${card.id}">${amt.short}</span>
-            </div>
-            <div class="pc-top-sub">
-              <div>${card.topSubAr}</div>
-              <div style="opacity:0.85; font-size:0.46rem;">${card.topSubEn}</div>
-            </div>
+        <div class="rcard rcard-gplay">
+          <div class="gp-top">
+            <span class="rc-flag" id="${fId}">${reg.code}</span>
+            <span class="rc-amount" id="${vId}">${amt.short}</span>
           </div>
-          <div class="pc-body">
-            ${card.id === 'psn' ? '<div class="pc-wave"></div><div class="ps-symbols"><span>△</span><span>○</span><span>×</span><span>□</span></div>' : ''}
-            <div class="pc-logo-center">
-              ${getCardLogoSVG(card.id)}
-              <div class="pc-brand-text">${card.brandName}</div>
-            </div>
-            <div class="pc-footer-note">${card.footerText}</div>
+          <div class="gp-mid">
+            <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
+              <path d="M9 6.5c-.6.6-1 1.6-1 2.9v29.2c0 1.3.4 2.3 1 2.9l.2.1L25.6 25.2v-.4L9.2 6.4 9 6.5z" fill="#4285f4"/>
+              <path d="M31.1 30.7l-5.5-5.5v-.4l5.5-5.5.1.1 6.5 3.7c1.9 1.1 1.9 2.8 0 3.9l-6.5 3.7h-.1z" fill="#fbbc04"/>
+              <path d="M31.2 30.6L25.6 25 9 41.6c.6.6 1.6.7 2.8.1l19.4-11.1z" fill="#ea4335"/>
+              <path d="M31.2 19.4L11.8 8.3c-1.2-.7-2.2-.6-2.8.1L25.6 25l5.6-5.6z" fill="#34a853"/>
+            </svg>
+            <div class="gp-word">Google Play</div>
           </div>
-        </div>
-      `;
+          <div class="gp-foot">DIGITAL GIFT CODE</div>
+        </div>`;
     }
 
     // =========================================================================
-    // CURRENCY & AUTO GEO-DETECTION
+    // ACCOUNTS SYSTEM (REGISTER, LOGIN, PERSISTENT ORDERS & WISHLIST)
+    // =========================================================================
+    function getCurrentUser() {
+      return currentUserEmail && usersDB[currentUserEmail] ? usersDB[currentUserEmail] : null;
+    }
+    function saveUsersDB() { localStorage.setItem('mk442_users_v3', JSON.stringify(usersDB)); }
+
+    function getActiveWishlist() {
+      const u = getCurrentUser();
+      return u ? u.wishlist : guestWishlist;
+    }
+    function saveActiveWishlist(list) {
+      const u = getCurrentUser();
+      if (u) { u.wishlist = list; saveUsersDB(); }
+      else { guestWishlist = list; localStorage.setItem('mk442_wish_v3', JSON.stringify(list)); }
+    }
+
+    function updateAccountUI() {
+      const u = getCurrentUser();
+      const btn = document.getElementById('accountBtn');
+      const lbl = document.getElementById('accountBtnLabel');
+      if (u) {
+        btn.classList.add('logged-in');
+        lbl.innerText = u.name.split(' ')[0];
+      } else {
+        btn.classList.remove('logged-in');
+        lbl.innerText = 'حسابي';
+      }
+      updateWishUI();
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+    }
+
+    function openAccountModal() {
+      closeAllOverlays();
+      const u = getCurrentUser();
+      if (u) {
+        document.getElementById('accountModalTitle').innerText = `👤 أهلاً، ${u.name}`;
+        document.getElementById('authView').style.display = 'none';
+        document.getElementById('profileView').style.display = 'block';
+        document.getElementById('profName').innerText = u.name;
+        document.getElementById('profEmail').innerText = `${u.email}${u.phone ? ' • ' + u.phone : ''}`;
+        renderUserOrders(u.orders || []);
+      } else {
+        document.getElementById('accountModalTitle').innerText = '👤 تسجيل الدخول / إنشاء حساب';
+        document.getElementById('authView').style.display = 'block';
+        document.getElementById('profileView').style.display = 'none';
+      }
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('accountModal').classList.add('open');
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('regPhone').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      if (!name || !email || password.length < 4) {
+        showToast('⚠️ أدخل الاسم والبريد وكلمة مرور (4 أحرف على الأقل)');
+        return;
+      }
+      if (usersDB[email]) {
+        showToast('⚠️ هذا البريد مسجل بالفعل، جرّب تسجيل الدخول');
+        switchAuthTab('login');
+        return;
+      }
+
+      usersDB[email] = {
+        name,
+        email,
+        phone,
+        password,
+        orders: [...guestOrders],
+        wishlist: [...guestWishlist]
+      };
+      currentUserEmail = email;
+      saveUsersDB();
+      localStorage.setItem('mk442_session_v3', email);
+      updateAccountUI();
+      renderAll();
+      showToast(`🎉 مرحباً ${name}! تم إنشاء حسابك وحفظ مشترياتك`);
+      openAccountModal();
+    }
+
+    function handleLogin() {
+      const id = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value;
+      const foundKey = Object.keys(usersDB).find(k => k === id || usersDB[k].name.toLowerCase() === id);
+
+      if (!foundKey || usersDB[foundKey].password !== pass) {
+        showToast('❌ البريد أو كلمة المرور غير صحيحة');
+        return;
+      }
+      currentUserEmail = foundKey;
+      localStorage.setItem('mk442_session_v3', foundKey);
+      updateAccountUI();
+      renderAll();
+      showToast(`✅ أهلاً بعودتك، ${usersDB[foundKey].name}!`);
+      openAccountModal();
+    }
+
+    function handleLogout() {
+      currentUserEmail = null;
+      localStorage.removeItem('mk442_session_v3');
+      updateAccountUI();
+      renderAll();
+      closeAllOverlays();
+      showToast('تم تسجيل الخروج من حسابك');
+    }
+
+    function renderUserOrders(list) {
+      const box = document.getElementById('userOrdersList');
+      if (!list.length) {
+        box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:1.5rem 0;">لا توجد مشتريات محفوظة في حسابك حتى الآن 📦</p>`;
+        return;
+      }
+      box.innerHTML = list.map(o => `
+        <div style="background:rgba(255,255,255,0.045); border:1px solid var(--border); border-radius:13px; padding:0.9rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <strong style="font-family:'Orbitron'; color:#38bdf8;">#${o.id}</strong>
+            <span style="font-size:0.74rem; color:var(--success); background:rgba(16,185,129,0.14); padding:0.12rem 0.5rem; border-radius:6px;">تم التسجيل ✓</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.45rem;">${o.date} • ${o.payment}</div>
+          <div style="font-size:0.84rem; margin-bottom:0.45rem;">${o.items.map(i => `• ${i.title} (×${i.qty})`).join('<br>')}</div>
+          <div style="font-weight:900; color:#fff;">الإجمالي: ${o.totalFormatted}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CURRENCY & GEO-DETECTION
     // =========================================================================
     async function detectUserCurrency() {
       const badge = document.getElementById('geoTopBadge');
@@ -2068,22 +2348,21 @@
         const detected = map[data.country_code] || (data.continent_code === 'EU' ? 'EUR' : 'USD');
         currentCurrency = detected;
         document.getElementById('currencySelect').value = detected;
-        badge.innerHTML = `📍 عملة دولتك: <strong>${currencies[detected].name} (${detected})</strong>`;
+        badge.innerHTML = `📍 العملة: <strong>${currencies[detected].name} (${detected})</strong>`;
       } catch (e) {
         currentCurrency = 'SAR';
         document.getElementById('currencySelect').value = 'SAR';
-        badge.innerHTML = `📍 العملة النشطة: <strong>السعودية (SAR)</strong>`;
+        badge.innerHTML = `📍 العملة: <strong>السعودية (SAR)</strong>`;
       }
       renderAll();
       updateCartUI();
-      updateWishUI();
-      updateOrdersUI();
+      updateAccountUI();
+      renderReviews();
     }
 
     function formatPrice(usdAmount) {
       const c = currencies[currentCurrency];
-      const val = usdAmount * c.rate;
-      return `${val.toFixed(2)} ${c.symbol}`;
+      return `${(usdAmount * c.rate).toFixed(2)} ${c.symbol}`;
     }
 
     function changeCurrency(val) {
@@ -2095,16 +2374,17 @@
     }
 
     // =========================================================================
-    // RENDER EVERYTHING
+    // RENDER PRODUCTS & REVIEWS
     // =========================================================================
     function renderHeroFan() {
-      document.getElementById('heroCardLeft').innerHTML = buildPhysicalCardHTML(giftCards[1], 0, 3);
-      document.getElementById('heroCardCenter').innerHTML = buildPhysicalCardHTML(giftCards[0], 0, 5); // PSN $90 KSA!
-      document.getElementById('heroCardRight').innerHTML = buildPhysicalCardHTML(giftCards[2], 0, 2);
+      document.getElementById('heroCardLeft').innerHTML = buildRetailCardHTML(giftCards[1], 0, 2, '-hero');
+      document.getElementById('heroCardCenter').innerHTML = buildRetailCardHTML(giftCards[0], 0, 5, '-hero');
+      document.getElementById('heroCardRight').innerHTML = buildRetailCardHTML(giftCards[2], 0, 1, '-hero');
     }
 
     function renderAll() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const wishList = getActiveWishlist();
 
       // 1. Gift Cards
       const cardsSec = document.getElementById('section-cards');
@@ -2117,20 +2397,17 @@
 
       document.getElementById('cardsGrid').innerHTML = filteredCards.map(card => {
         const defIdx = card.defaultAmountIdx || 0;
-        const isWished = wishlist.some(w => w.id === card.id);
+        const isWished = wishList.some(w => w.id === card.id);
         return `
           <div class="card">
-            <div class="card-top-actions">
-              <span class="card-badge instant">⚡ تسليم فوري</span>
-              <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishItem('${card.id}', 'card')">${isWished ? '❤️' : '🤍'}</button>
-            </div>
+            <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishItem('${card.id}', 'card')" aria-label="المفضلة">${isWished ? '❤️' : '🤍'}</button>
             <div class="gift-stage" onclick="openQuickView('${card.id}', 'card')">
-              ${buildPhysicalCardHTML(card, 0, defIdx)}
+              ${buildRetailCardHTML(card, 0, defIdx)}
             </div>
             <div class="card-body">
               <div class="rating-row">
                 <span class="stars">★ ${card.rating}</span>
-                <span style="color:var(--success);">● متوفر</span>
+                <span class="inline-instant">⚡ تسليم فوري</span>
               </div>
               <h3 onclick="openQuickView('${card.id}', 'card')">${card.title}</h3>
               <p class="card-desc">${card.desc}</p>
@@ -2161,21 +2438,17 @@
         const matchCat = (currentFilter === 'all' || currentFilter === 'games');
         return matchSearch && matchCat;
       });
-
       if (sortMode === 'price-asc') filteredGames.sort((a, b) => a.usd - b.usd);
       if (sortMode === 'price-desc') filteredGames.sort((a, b) => b.usd - a.usd);
       if (sortMode === 'discount') filteredGames.sort((a, b) => b.discountNum - a.discountNum);
 
       gamesSec.style.display = filteredGames.length ? 'block' : 'none';
-
       document.getElementById('gamesGrid').innerHTML = filteredGames.map(game => {
-        const isWished = wishlist.some(w => w.id === game.id);
+        const isWished = wishList.some(w => w.id === game.id);
         return `
           <div class="card">
-            <div class="card-top-actions">
-              <span class="card-badge">-${game.discountNum}% خصم</span>
-              <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishItem('${game.id}', 'game')">${isWished ? '❤️' : '🤍'}</button>
-            </div>
+            <span class="corner-badge">-${game.discountNum}% خصم</span>
+            <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishItem('${game.id}', 'game')">${isWished ? '❤️' : '🤍'}</button>
             <div class="game-cover-wrap" onclick="openQuickView('${game.id}', 'game')">
               <img class="game-cover-img" src="${game.img}" alt="${game.title}" loading="lazy"
                    onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1e1b4b,#0e7490)';">
@@ -2185,7 +2458,7 @@
             <div class="card-body">
               <div class="rating-row">
                 <span class="stars">★ ${game.rating}</span>
-                <span>مفتاح أصلي 🔑</span>
+                <span class="inline-instant">🔑 مفتاح أصلي</span>
               </div>
               <h3 onclick="openQuickView('${game.id}', 'game')">${game.title}</h3>
               <p class="card-desc">${game.desc}</p>
@@ -2201,7 +2474,7 @@
         `;
       }).join('');
 
-      // 3. MK442 Services
+      // 3. Services
       const srvSec = document.getElementById('section-services');
       const filteredSrvs = mkServices.filter(s => {
         const matchSearch = s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.tech.toLowerCase().includes(q);
@@ -2211,13 +2484,11 @@
       srvSec.style.display = filteredSrvs.length ? 'block' : 'none';
 
       document.getElementById('servicesGrid').innerHTML = filteredSrvs.map(srv => {
-        const isWished = wishlist.some(w => w.id === srv.id);
+        const isWished = wishList.some(w => w.id === srv.id);
         return `
           <div class="card">
-            <div class="card-top-actions">
-              <span class="card-badge service">خدمة MK442</span>
-              <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishItem('${srv.id}', 'service')">${isWished ? '❤️' : '🤍'}</button>
-            </div>
+            <span class="corner-badge service">خدمة MK442</span>
+            <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWishItem('${srv.id}', 'service')">${isWished ? '❤️' : '🤍'}</button>
             <div class="service-banner" style="background:${srv.grad};" onclick="openQuickView('${srv.id}', 'service')">
               <div class="srv-emoji">${srv.emoji}</div>
               <div class="srv-tech">${srv.tech}</div>
@@ -2242,15 +2513,68 @@
       }).join('');
     }
 
-    // Live Update of the Physical Gift Card Visual + Price when Region/Amount changes!
     function updateGiftCardLive(cardId) {
       const card = giftCards.find(c => c.id === cardId);
       const rIdx = parseInt(document.getElementById(`region-${cardId}`).value);
       const aIdx = parseInt(document.getElementById(`amount-${cardId}`).value);
-
-      document.getElementById(`vflag-${cardId}`).innerText = card.regions[rIdx].code;
-      document.getElementById(`vval-${cardId}`).innerText = card.amounts[aIdx].short;
+      const flagEl = document.getElementById(`vflag-${cardId}`);
+      const valEl  = document.getElementById(`vval-${cardId}`);
+      if (flagEl) flagEl.innerText = card.regions[rIdx].code;
+      if (valEl)  valEl.innerText  = card.id === 'roblox' ? `${card.amounts[aIdx].short} R$` : card.amounts[aIdx].short;
       document.getElementById(`price-${cardId}`).innerText = formatPrice(card.amounts[aIdx].usd);
+    }
+
+    function renderReviews() {
+      const avg = (reviewsDB.reduce((s, r) => s + r.stars, 0) / reviewsDB.length).toFixed(1);
+      document.getElementById('avgRatingNum').innerText = avg;
+      document.getElementById('totalReviewsCount').innerText = reviewsDB.length;
+
+      document.getElementById('reviewsGrid').innerHTML = reviewsDB.map(r => {
+        const starStr = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+        const starColor = r.stars >= 4 ? '#f59e0b' : (r.stars === 3 ? '#fbbf24' : '#f87171');
+        return `
+          <div class="review-card">
+            <div class="review-head">
+              <strong>${r.name}</strong>
+              ${r.verified ? '<span class="verified-buyer">✓ مشتري موثق</span>' : '<span class="review-tag">عميل</span>'}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:${starColor}; font-size:0.95rem; letter-spacing:1px;">${starStr}</span>
+              <span class="review-tag">${r.date}</span>
+            </div>
+            <p style="font-size:0.86rem; color:#cbd5e1; line-height:1.6;">${r.text}</p>
+            ${r.reply ? `<div class="review-reply"><strong>رد متجر MK442:</strong> ${r.reply}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openReviewModal() {
+      closeAllOverlays();
+      const u = getCurrentUser();
+      if (u) document.getElementById('revName').value = u.name;
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('reviewModal').classList.add('open');
+    }
+
+    function submitReview() {
+      const name = document.getElementById('revName').value.trim();
+      const stars = parseInt(document.getElementById('revStars').value);
+      const text = document.getElementById('revComment').value.trim();
+      if (!name || !text) { showToast('⚠️ اكتب اسمك وتعليقك أولاً'); return; }
+      reviewsDB.unshift({
+        name,
+        stars,
+        date: 'الآن',
+        verified: !!getCurrentUser(),
+        text,
+        reply: ''
+      });
+      localStorage.setItem('mk442_reviews_v3', JSON.stringify(reviewsDB));
+      document.getElementById('revComment').value = '';
+      renderReviews();
+      closeAllOverlays();
+      showToast('✅ شكراً لك! تم نشر تقييمك بنجاح');
     }
 
     function setFilter(filter, btnEl) {
@@ -2267,9 +2591,9 @@
     }
 
     // =========================================================================
-    // CART & COUPON ENGINE (4FHD = 43% OFF!)
+    // CART & COUPONS
     // =========================================================================
-    function saveCart() { localStorage.setItem('mk442_cart', JSON.stringify(cart)); }
+    function saveCart() { localStorage.setItem('mk442_cart_v3', JSON.stringify(cart)); }
 
     function addToCartItem(key, title, meta, usd) {
       const existing = cart.find(item => item.key === key);
@@ -2284,9 +2608,7 @@
       const card = giftCards.find(c => c.id === cardId);
       const rIdx = parseInt(document.getElementById(`region-${cardId}`).value);
       const aIdx = parseInt(document.getElementById(`amount-${cardId}`).value);
-      const reg = card.regions[rIdx];
-      const amt = card.amounts[aIdx];
-      addToCartItem(`${cardId}-${rIdx}-${aIdx}`, `${card.brandName} (${amt.label})`, reg.label, amt.usd);
+      addToCartItem(`${cardId}-${rIdx}-${aIdx}`, `${card.brandName} (${card.amounts[aIdx].label})`, card.regions[rIdx].label, card.amounts[aIdx].usd);
     }
 
     function addGameToCart(gameId) {
@@ -2313,23 +2635,24 @@
     }
 
     function applyCoupon() {
-      const input = document.getElementById('couponInput').value.trim().toUpperCase();
-      if (couponsDB[input]) {
-        activeCoupon = { code: input, ...couponsDB[input] };
-        showToast(`🎉 تم تفعيل ${activeCoupon.label} بنجاح!`);
+      const input = document.getElementById('couponInput').value.trim();
+      const res = resolveCoupon(input);
+      if (res) {
+        activeCoupon = res;
+        showToast(`🎉 تم تفعيل الكود ${res.code} بخصم ${res.percent}%!`);
       } else {
         activeCoupon = null;
-        showToast('❌ كود الخصم غير صحيح! جرب 4FHD أو MK442');
+        showToast('❌ كود الخصم غير صحيح');
       }
       updateCartUI();
     }
 
-    function quickApplyCode(code) {
+    function quickApplyPublicCode(code) {
       navigator.clipboard?.writeText(code);
       document.getElementById('couponInput').value = code;
-      activeCoupon = { code, ...couponsDB[code] };
+      activeCoupon = resolveCoupon(code);
       updateCartUI();
-      showToast(`🔥 تم نسخ وتفعيل كود ${code} (خصم ${couponsDB[code].percent}%)!`);
+      showToast(`💎 تم نسخ وتفعيل كود ${code} (خصم 10%)!`);
     }
 
     function getCartTotals() {
@@ -2341,15 +2664,11 @@
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById('cartCount').innerText = totalItems;
+      document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.qty, 0);
       const container = document.getElementById('cartItemsContainer');
 
-      if (cart.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); margin-top:3rem;">
-          <div style="font-size:2.5rem; margin-bottom:0.5rem;">🛒</div>
-          <p>السلة فارغة حالياً</p>
-        </div>`;
+      if (!cart.length) {
+        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); margin-top:3rem;"><div style="font-size:2.4rem;">🛒</div><p>السلة فارغة حالياً</p></div>`;
       } else {
         container.innerHTML = cart.map((item, idx) => `
           <div class="cart-item">
@@ -2363,7 +2682,7 @@
               </div>
             </div>
             <div style="text-align:left;">
-              <div style="font-weight:900; color:#38bdf8; margin-bottom:0.4rem;">${formatPrice(item.usd * item.qty)}</div>
+              <div style="font-weight:900; color:#38bdf8; margin-bottom:0.35rem;">${formatPrice(item.usd * item.qty)}</div>
               <button class="remove-item" onclick="removeFromCart(${idx})">حذف</button>
             </div>
           </div>
@@ -2388,9 +2707,10 @@
     // WISHLIST
     // =========================================================================
     function toggleWishItem(id, type) {
-      const idx = wishlist.findIndex(w => w.id === id);
+      let list = [...getActiveWishlist()];
+      const idx = list.findIndex(w => w.id === id);
       if (idx > -1) {
-        wishlist.splice(idx, 1);
+        list.splice(idx, 1);
         showToast('تمت الإزالة من المفضلة');
       } else {
         let item;
@@ -2404,22 +2724,23 @@
           const s = mkServices.find(x => x.id === id);
           item = { id, type, title: s.title, usd: s.usd };
         }
-        wishlist.push(item);
+        list.push(item);
         showToast('❤️ تمت الإضافة إلى المفضلة');
       }
-      localStorage.setItem('mk442_wish', JSON.stringify(wishlist));
+      saveActiveWishlist(list);
       updateWishUI();
       renderAll();
     }
 
     function updateWishUI() {
-      document.getElementById('wishCount').innerText = wishlist.length;
+      const list = getActiveWishlist();
+      document.getElementById('wishCount').innerText = list.length;
       const box = document.getElementById('wishItemsContainer');
-      if (!wishlist.length) {
+      if (!list.length) {
         box.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:2.5rem;">قائمة المفضلة فارغة ❤️</p>`;
         return;
       }
-      box.innerHTML = wishlist.map(w => `
+      box.innerHTML = list.map(w => `
         <div class="cart-item">
           <div>
             <h4>${w.title}</h4>
@@ -2431,7 +2752,7 @@
     }
 
     // =========================================================================
-    // QUICK VIEW MODAL
+    // QUICK VIEW
     // =========================================================================
     function openQuickView(id, type) {
       closeAllOverlays();
@@ -2444,26 +2765,25 @@
         const aIdx = parseInt(document.getElementById(`amount-${id}`)?.value || (c.defaultAmountIdx || 0));
         titleEl.innerText = c.title;
         bodyEl.innerHTML = `
-          <div style="display:flex; justify-content:center; margin-bottom:1rem;">${buildPhysicalCardHTML(c, rIdx, aIdx)}</div>
-          <p style="color:var(--text-muted); margin-bottom:0.8rem;">${c.desc}</p>
-          <div style="background:rgba(255,255,255,0.05); padding:0.9rem; border-radius:12px; font-size:0.86rem; line-height:1.8; margin-bottom:1rem;">
-            ✅ <strong>طريقة التسليم:</strong> كود رقمي رسمي فوري عبر الواتساب/الإيميل.<br>
-            ✅ <strong>الريجون المختار:</strong> ${c.regions[rIdx].label}<br>
-            ✅ <strong>الفئة المختارة:</strong> ${c.amounts[aIdx].label} (${formatPrice(c.amounts[aIdx].usd)})<br>
-            🔥 <strong>تلميح:</strong> استخدم كود <strong style="color:#fde047;">4FHD</strong> في السلة لخصم 43%!
+          <div style="display:flex; justify-content:center; margin-bottom:1rem;">${buildRetailCardHTML(c, rIdx, aIdx, '-qv')}</div>
+          <p style="color:var(--text-muted); margin-bottom:0.8rem; font-size:0.88rem;">${c.desc}</p>
+          <div style="background:rgba(255,255,255,0.05); padding:0.85rem; border-radius:12px; font-size:0.84rem; line-height:1.8; margin-bottom:1rem;">
+            ⚡ <strong>التسليم:</strong> كود رقمي رسمي فوري.<br>
+            🌍 <strong>الريجون المختار:</strong> ${c.regions[rIdx].label}<br>
+            💰 <strong>الفئة المختارة:</strong> ${c.amounts[aIdx].label} (${formatPrice(c.amounts[aIdx].usd)})
           </div>
-          <button class="checkout-btn" onclick="addCardToCart('${c.id}'); closeAllOverlays();">🛒 أضف البطاقة للسلة الآن</button>
+          <button class="checkout-btn" onclick="addCardToCart('${c.id}'); closeAllOverlays();">🛒 أضف البطاقة للسلة</button>
         `;
       } else if (type === 'game') {
         const g = discountedGames.find(x => x.id === id);
         titleEl.innerText = g.title;
         bodyEl.innerHTML = `
-          <img src="${g.img}" style="width:100%; border-radius:14px; margin-bottom:1rem; max-height:240px; object-fit:cover;">
-          <p style="color:var(--text-muted); margin-bottom:0.8rem;">${g.desc}</p>
-          <div style="background:rgba(255,255,255,0.05); padding:0.9rem; border-radius:12px; font-size:0.88rem; line-height:1.8; margin-bottom:1rem;">
+          <img src="${g.img}" style="width:100%; border-radius:14px; margin-bottom:1rem; max-height:220px; object-fit:cover;">
+          <p style="color:var(--text-muted); margin-bottom:0.8rem; font-size:0.88rem;">${g.desc}</p>
+          <div style="background:rgba(255,255,255,0.05); padding:0.85rem; border-radius:12px; font-size:0.86rem; line-height:1.8; margin-bottom:1rem;">
             🎮 <strong>المنصة:</strong> ${g.platform}<br>
             ⭐ <strong>التقييم:</strong> ${g.rating}<br>
-            💰 <strong>السعر بعد الخصم:</strong> <strong style="color:#38bdf8;">${formatPrice(g.usd)}</strong> <span class="price-old">${formatPrice(g.oldUsd)}</span>
+            💰 <strong>السعر:</strong> <strong style="color:#38bdf8;">${formatPrice(g.usd)}</strong> <span class="price-old">${formatPrice(g.oldUsd)}</span>
           </div>
           <button class="checkout-btn" onclick="addGameToCart('${g.id}'); closeAllOverlays();">🛒 أضف اللعبة للسلة</button>
         `;
@@ -2471,26 +2791,25 @@
         const s = mkServices.find(x => x.id === id);
         titleEl.innerText = s.title;
         bodyEl.innerHTML = `
-          <div style="background:${s.grad}; padding:2rem; border-radius:14px; text-align:center; margin-bottom:1rem;">
-            <div style="font-size:3rem;">${s.emoji}</div>
-            <div style="font-family:'Orbitron'; font-size:0.85rem; margin-top:0.4rem;">${s.tech}</div>
+          <div style="background:${s.grad}; padding:1.7rem; border-radius:14px; text-align:center; margin-bottom:1rem;">
+            <div style="font-size:2.8rem;">${s.emoji}</div>
+            <div style="font-family:'Orbitron'; font-size:0.82rem; margin-top:0.35rem;">${s.tech}</div>
           </div>
-          <p style="color:var(--text-muted); margin-bottom:0.8rem;">${s.desc}</p>
-          <div style="background:rgba(255,255,255,0.05); padding:0.9rem; border-radius:12px; font-size:0.88rem; line-height:1.8; margin-bottom:1rem;">
-            ⏱️ <strong>مدة التنفيذ المتوقعة:</strong> ${s.delivery}<br>
-            🛠️ <strong>التواصل:</strong> متابعة مباشرة خطوة بخطوة مع MK442 عبر الديسكورد أو الواتساب.<br>
-            💰 <strong>السعر يبدأ من:</strong> <strong style="color:#38bdf8;">${formatPrice(s.usd)}</strong>
+          <p style="color:var(--text-muted); margin-bottom:0.8rem; font-size:0.88rem;">${s.desc}</p>
+          <div style="background:rgba(255,255,255,0.05); padding:0.85rem; border-radius:12px; font-size:0.86rem; line-height:1.8; margin-bottom:1rem;">
+            ⏱️ <strong>مدة التنفيذ:</strong> ${s.delivery}<br>
+            💬 <strong>التواصل والمتابعة:</strong> عبر سيرفر الديسكورد أو الواتساب.<br>
+            💰 <strong>يبدأ من:</strong> <strong style="color:#38bdf8;">${formatPrice(s.usd)}</strong>
           </div>
           <button class="checkout-btn" onclick="addServiceToCart('${s.id}'); closeAllOverlays();">🚀 أضف الخدمة للسلة</button>
         `;
       }
-
       document.getElementById('overlay').classList.add('open');
       document.getElementById('quickViewModal').classList.add('open');
     }
 
     // =========================================================================
-    // CHECKOUT & ORDERS SYSTEM
+    // CHECKOUT & SUPPORT
     // =========================================================================
     function selectPayment(method, el) {
       selectedPayment = method;
@@ -2501,6 +2820,12 @@
     function openCheckoutModal() {
       if (!cart.length) { showToast('أضف منتجات للسلة أولاً!'); return; }
       closeAllOverlays();
+      const u = getCurrentUser();
+      document.getElementById('guestNotice').style.display = u ? 'none' : 'block';
+      if (u) {
+        document.getElementById('custName').value = u.name;
+        document.getElementById('custContact').value = u.phone || u.email;
+      }
       const { finalUsd } = getCartTotals();
       document.getElementById('coCount').innerText = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('coCoupon').innerText = activeCoupon ? `${activeCoupon.code} (-${activeCoupon.percent}%)` : 'لا يوجد';
@@ -2514,12 +2839,9 @@
     function confirmOrder() {
       const name = document.getElementById('custName').value.trim();
       const contact = document.getElementById('custContact').value.trim();
-      if (!name || !contact) {
-        showToast('⚠️ يرجى إدخال الاسم ورقم التواصل أو البريد');
-        return;
-      }
+      if (!name || !contact) { showToast('⚠️ أدخل الاسم ووسيلة التواصل'); return; }
 
-      const { subtotalUsd, discountUsd, finalUsd } = getCartTotals();
+      const { finalUsd } = getCartTotals();
       const orderId = `MK-${Math.floor(100000 + Math.random() * 900000)}`;
       const newOrder = {
         id: orderId,
@@ -2527,22 +2849,21 @@
         name,
         contact,
         payment: selectedPayment,
-        currency: currentCurrency,
         coupon: activeCoupon ? `${activeCoupon.code} (-${activeCoupon.percent}%)` : 'بدون',
         totalFormatted: formatPrice(finalUsd),
         items: [...cart]
       };
 
-      orders.unshift(newOrder);
-      localStorage.setItem('mk442_orders', JSON.stringify(orders));
+      const u = getCurrentUser();
+      if (u) {
+        u.orders = [newOrder, ...(u.orders || [])];
+        saveUsersDB();
+      } else {
+        guestOrders.unshift(newOrder);
+        localStorage.setItem('mk442_orders_v3', JSON.stringify(guestOrders));
+      }
 
-      // Build WhatsApp / Discord Message
-      let msg = `🧾 فاتورة طلب جديد — متجر MK442 STORE\n`;
-      msg += `رقم الطلب: #${orderId}\n`;
-      msg += `العميل: ${name}\n`;
-      msg += `التواصل: ${contact}\n`;
-      msg += `وسيلة الدفع: ${selectedPayment}\n`;
-      msg += `الكوبون: ${newOrder.coupon}\n\n📦 المنتجات:\n`;
+      let msg = `🧾 فاتورة طلب جديد — متجر MK442 STORE\nرقم الطلب: #${orderId}\nالعميل: ${name}\nالتواصل: ${contact}\nالدفع: ${selectedPayment}\nالكوبون: ${newOrder.coupon}\n\n📦 المنتجات:\n`;
       newOrder.items.forEach((it, idx) => {
         msg += `${idx + 1}. ${it.title} (${it.meta}) ×${it.qty} — ${formatPrice(it.usd * it.qty)}\n`;
       });
@@ -2550,55 +2871,35 @@
 
       const waLink = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
-      // Reset Cart
       cart = [];
       saveCart();
       updateCartUI();
-      updateOrdersUI();
 
       document.getElementById('checkoutFormView').style.display = 'none';
       const succ = document.getElementById('checkoutSuccessView');
       succ.style.display = 'block';
       succ.innerHTML = `
-        <div style="font-size:3rem; margin-bottom:0.4rem;">🎉</div>
-        <h3 style="color:var(--success); margin-bottom:0.4rem;">تم إصدار طلبك بنجاح!</h3>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">رقم الفاتورة: <strong style="color:#fff; font-family:'Orbitron';">#${orderId}</strong></p>
-        <div style="background:rgba(255,255,255,0.05); border-radius:12px; padding:1rem; text-align:right; font-size:0.86rem; line-height:1.8; margin-bottom:1.1rem;">
+        <div style="font-size:2.8rem; margin-bottom:0.35rem;">🎉</div>
+        <h3 style="color:var(--success); margin-bottom:0.35rem;">تم تأكيد وحفظ طلبك!</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.9rem;">رقم الفاتورة: <strong style="color:#fff; font-family:'Orbitron';">#${orderId}</strong></p>
+        <div style="background:rgba(255,255,255,0.05); border-radius:12px; padding:0.9rem; text-align:right; font-size:0.84rem; line-height:1.8; margin-bottom:1rem;">
           👤 <strong>العميل:</strong> ${name}<br>
           💳 <strong>طريقة الدفع:</strong> ${selectedPayment}<br>
           🏷️ <strong>الكوبون:</strong> ${newOrder.coupon}<br>
           💰 <strong>الإجمالي:</strong> <strong style="color:#38bdf8;">${newOrder.totalFormatted}</strong>
         </div>
-        <a href="${waLink}" target="_blank" style="display:block; text-decoration:none; background:#10b981; color:#fff; padding:0.8rem; border-radius:12px; font-weight:800; margin-bottom:0.6rem;">📲 إرسال الفاتورة عبر واتساب للتسليم الفوري</a>
-        <button class="btn-outline" style="width:100%;" onclick="copyText(\`${msg.replace(/`/g, '')}\`)">📋 نسخ الفاتورة لإرسالها في الديسكورد</button>
+        <a href="${waLink}" target="_blank" style="display:block; text-decoration:none; background:#16a34a; color:#fff; padding:0.75rem; border-radius:12px; font-weight:800; margin-bottom:0.55rem;">📲 إرسال الفاتورة عبر واتساب</a>
+        <a href="${STORE_DISCORD}" target="_blank" rel="noopener" onclick="copyText(\`${msg.replace(/`/g, '')}\`)" style="display:block; text-decoration:none; background:var(--discord); color:#fff; padding:0.75rem; border-radius:12px; font-weight:800;">👾 نسخ الفاتورة وفتح سيرفر الديسكورد</a>
       `;
     }
 
-    function updateOrdersUI() {
-      document.getElementById('ordersCount').innerText = orders.length;
-      const box = document.getElementById('ordersListContainer');
-      if (!orders.length) {
-        box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:2rem 0;">لا توجد طلبات سابقة حتى الآن 📦</p>`;
-        return;
-      }
-      box.innerHTML = orders.map(o => `
-        <div style="background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:14px; padding:1rem;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
-            <strong style="font-family:'Orbitron'; color:#38bdf8;">#${o.id}</strong>
-            <span style="font-size:0.76rem; color:var(--success); background:rgba(16,185,129,0.15); padding:0.15rem 0.5rem; border-radius:6px;">تم التسجيل ✓</span>
-          </div>
-          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">${o.date} • ${o.payment} • الكوبون: ${o.coupon}</div>
-          <div style="font-size:0.85rem; margin-bottom:0.5rem;">${o.items.map(i => `• ${i.title} (×${i.qty})`).join('<br>')}</div>
-          <div style="font-weight:900; color:#fff;">الإجمالي: ${o.totalFormatted}</div>
-        </div>
-      `).join('');
+    function toggleSupportMenu() {
+      document.getElementById('supportMenu').classList.toggle('open');
     }
 
-    function openOrdersModal() {
-      closeAllOverlays();
-      updateOrdersUI();
-      document.getElementById('overlay').classList.add('open');
-      document.getElementById('ordersModal').classList.add('open');
+    function openWhatsAppSupport() {
+      const text = encodeURIComponent('السلام عليكم دعم متجر MK442، أحتاج مساعدة بخصوص طلب.');
+      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${text}`, '_blank');
     }
 
     // =========================================================================
@@ -2606,6 +2907,7 @@
     // =========================================================================
     function closeAllOverlays() {
       document.getElementById('overlay').classList.remove('open');
+      document.getElementById('supportMenu').classList.remove('open');
       document.querySelectorAll('.drawer, .modal').forEach(el => el.classList.remove('open'));
     }
 
@@ -2632,19 +2934,14 @@
       document.getElementById('slidesTrack').style.transform = `translateX(-${idx * 100}%)`;
       document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
     }
+    setInterval(() => goToSlide((currentSlide + 1) % 3), 6500);
 
-    setInterval(() => { goToSlide((currentSlide + 1) % 3); }, 6500);
-
-    // Flash Countdown Timer
     let flashSeconds = 8 * 3600 + 45 * 60 + 12;
     setInterval(() => {
       flashSeconds = flashSeconds > 0 ? flashSeconds - 1 : 8 * 3600;
-      const h = String(Math.floor(flashSeconds / 3600)).padStart(2, '0');
-      const m = String(Math.floor((flashSeconds % 3600) / 60)).padStart(2, '0');
-      const s = String(flashSeconds % 60).padStart(2, '0');
-      document.getElementById('cdHours').innerText = h;
-      document.getElementById('cdMins').innerText = m;
-      document.getElementById('cdSecs').innerText = s;
+      document.getElementById('cdHours').innerText = String(Math.floor(flashSeconds / 3600)).padStart(2, '0');
+      document.getElementById('cdMins').innerText  = String(Math.floor((flashSeconds % 3600) / 60)).padStart(2, '0');
+      document.getElementById('cdSecs').innerText  = String(flashSeconds % 60).padStart(2, '0');
     }, 1000);
 
     function copyText(txt) {
