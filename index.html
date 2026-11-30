@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK442 STORE | متجر البطاقات الرقمية والألعاب والخدمات الإبداعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060813;
+      --bg-card: rgba(15, 20, 42, 0.72);
+      --border-glow: rgba(139, 92, 246, 0.35);
+      --primary: #7c3aed;
+      --secondary: #06b6d4;
+      --accent: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.15), transparent 45%);
+    }
+
+    /* Animated Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 8, 19, 0.85);
+      border-bottom: 1px solid var(--border-glow);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      background: linear-gradient(90deg, #fff, var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 0.45rem 0.9rem;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      width: 220px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .search-box:focus { border-color: var(--secondary); box-shadow: 0 0 12px rgba(6, 182, 212, 0.3); }
+
+    .currency-selector {
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+    .currency-selector option { background: #0f142a; color: #fff; }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      color: #fff;
+      padding: 0.5rem 1.1rem;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 0 15px rgba(124, 58, 237, 0.45);
+      transition: 0.25s;
+    }
+    .cart-btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(6, 182, 212, 0.6); }
+
+    .badge-count {
+      background: #fff;
+      color: var(--bg-dark);
+      border-radius: 50%;
+      padding: 0 6px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 3.5rem 5% 2rem;
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--secondary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--secondary), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .features-strip {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .feat-chip {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Tabs */
+    .tabs-container {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 1rem 5% 2rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+      padding: 0.65rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.25));
+      border-color: var(--secondary);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
+    }
+
+    /* Main Grid */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 5% 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2rem 0 1.25rem;
+      border-right: 4px solid var(--secondary);
+      padding-right: 0.85rem;
+    }
+
+    .section-header h2 { font-size: 1.45rem; font-weight: 800; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--secondary);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.18);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .card-badge.service {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; }
+
+    .selectors-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .selectors-group label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: -0.35rem;
+    }
+
+    .card select {
+      width: 100%;
+      background: rgba(6, 8, 19, 0.85);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .card select:focus { border-color: var(--secondary); }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .price-current {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--secondary);
+    }
+
+    .price-old {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-right: 0.4rem;
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-btn:hover { opacity: 0.9; transform: scale(1.03); }
+
+    /* Creator Banner */
+    .creator-banner {
+      margin: 2.5rem 0;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(6, 182, 212, 0.2));
+      border: 1px solid var(--secondary);
+      border-radius: 20px;
+      padding: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .code-box {
+      background: rgba(6, 8, 19, 0.9);
+      border: 1px dashed var(--secondary);
+      padding: 0.6rem 1.4rem;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+    }
+    .drawer-overlay.open { display: block; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: #0b0f24;
+      border-right: 1px solid var(--border-glow);
+      z-index: 201;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: 0.3s ease;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .close-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cart-item {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-item-info h4 { font-size: 0.95rem; }
+    .cart-item-info small { color: var(--text-muted); display: block; }
+
+    .remove-item {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .coupon-row input {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+    }
+    .coupon-row button {
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      padding: 0 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      padding: 0.85rem;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.75rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      border: 1px solid var(--secondary);
+      color: #fff;
+      padding: 0.85rem 1.3rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 300;
+      transform: translateY(120%);
+      transition: 0.3s;
+      font-weight: 700;
+    }
+    .toast.show { transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- Navbar -->
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-logo">MK</div>
+      <div>
+        <div class="brand-title">MK442 STORE</div>
+        <small style="color: var(--text-muted); font-size: 0.75rem;">البطاقات • الألعاب • الخدمات البرمجية والإبداعية</small>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن بطاقة، لعبة، خدمة..." oninput="renderAll()">
+      
+      <select id="currencySelect" class="currency-selector" onchange="changeCurrency(this.value)" title="اختر العملة">
+        <option value="SAR">🇸🇦 السعودية (SAR)</option>
+        <option value="KWD">🇰🇼 الكويت (KWD)</option>
+        <option value="AED">🇦🇪 الإمارات (AED)</option>
+        <option value="QAR">🇶🇦 قطر (QAR)</option>
+        <option value="BHD">🇧🇭 البحرين (BHD)</option>
+        <option value="OMR">🇴🇲 عُمان (OMR)</option>
+        <option value="USD">🇺🇸 عالمي / أمريكا (USD)</option>
+        <option value="EUR">🇪🇺 أوروبا (EUR)</option>
+      </select>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 السلة <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-pill" id="geoStatus">🌍 جاري تحديد عملة دولتك تلقائياً...</div>
+    <h1>متجر <span>MK442</span> الشامل للبطاقات والألعاب والخدمات الرقمية</h1>
+    <p>تسليم فوري للأكواد لجميع الريجونات (سعودي، أمريكي، كويتي، إماراتي)، أقوى الألعاب المدفوعة بخصومات حقيقية، وخدمات برمجة وتصميم مابات UEFN و Roblox ومونتاج وتمثيل صوتي.</p>
+    
+    <div class="features-strip">
+      <div class="feat-chip">⚡ تسليم رقمي فوري 24/7</div>
+      <div class="feat-chip">💱 تحويل عملات ذكي تلقائي</div>
+      <div class="feat-chip">🎮 كود المبدع: <strong>MK442</strong></div>
+      <div class="feat-chip">🛠️ تنفيذ مشاريع مخصصة حسب الطلب</div>
+    </div>
+  </section>
+
+  <!-- Category Filter Tabs -->
+  <div class="tabs-container">
+    <button class="tab-btn active" onclick="setFilter('all', this)">🔥 الكل</button>
+    <button class="tab-btn" onclick="setFilter('cards', this)">💳 بطاقات الشحن (PSN / Xbox / Fortnite)</button>
+    <button class="tab-btn" onclick="setFilter('games', this)">🎮 ألعاب مخفضة</button>
+    <button class="tab-btn" onclick="setFilter('services', this)">🚀 خدمات MK442 البرمجية والإبداعية</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Cards Section -->
+    <div id="section-cards">
+      <div class="section-header">
+        <h2>💳 بطاقات الستور والشحن (جميع الدول والفئات)</h2>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">اختر الدولة والفئة وسيتحدث السعر فوراً</span>
+      </div>
+      <div class="grid" id="cardsGrid"></div>
+    </div>
+
+    <!-- Games Section -->
+    <div id="section-games">
+      <div class="section-header">
+        <h2>🎮 أشهر الألعاب المدفوعة (عروض وخصومات حصرية)</h2>
+        <span style="color: var(--success); font-size: 0.9rem;">خصومات تصل إلى 65%</span>
+      </div>
+      <div class="grid" id="gamesGrid"></div>
+    </div>
+
+    <!-- Services Section -->
+    <div id="section-services">
+      <div class="section-header">
+        <h2>🚀 خدمات MK442 الاحترافية (تطوير، تصميم، صوتيات، ديسكورد)</h2>
+        <span style="color: var(--secondary); font-size: 0.9rem;">بإشراف مباشر من MK442</span>
+      </div>
+      <div class="grid" id="servicesGrid"></div>
+    </div>
+
+    <!-- Support-A-Creator Banner -->
+    <div class="creator-banner">
+      <div>
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.3rem;">💎 ادعمنا في متجر Fortnite و Epic Games</h3>
+        <p style="color: var(--text-muted);">استخدم كود المبدع عند شراء أي سكن أو حزمة، أو استخدمه ككوبون خصم <strong>10%</strong> في السلة!</p>
+      </div>
+      <div class="code-box" onclick="copyCreatorCode()" title="اضغط للنسخ">CODE: MK442 📋</div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>🛒 سلة المشتريات</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="كود الخصم (جرب: MK442)">
+        <button onclick="applyCoupon()">تطبيق</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+        <span style="color: var(--text-muted);">الخصم:</span>
+        <span id="discountAmount" style="color: var(--success); font-weight:700;">0</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:900;">
+        <span>الإجمالي:</span>
+        <span id="cartTotal" style="color: var(--secondary);">0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">✅ إتمام الطلب عبر واتساب / ديسكورد</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">تمت الإضافة للسلة!</div>
+
+  <footer>
+    <p>© 2026 <strong>MK442 STORE</strong> — جميع الحقوق محفوظة لـ MK442 | متجر البطاقات الرقمية والألعاب والخدمات الإبداعية</p>
+  </footer>
+
+  <script>
+    // 1. Currencies & Conversion Rates (Base: USD)
+    const currencies = {
+      SAR: { symbol: 'ر.س', rate: 3.76, name: 'السعودية' },
+      KWD: { symbol: 'د.ك', rate: 0.31, name: 'الكويت' },
+      AED: { symbol: 'د.إ', rate: 3.67, name: 'الإمارات' },
+      QAR: { symbol: 'ر.ق', rate: 3.64, name: 'قطر' },
+      BHD: { symbol: 'د.ب', rate: 0.38, name: 'البحرين' },
+      OMR: { symbol: 'ر.ع', rate: 0.38, name: 'عُمان' },
+      USD: { symbol: '$',   rate: 1.00, name: 'أمريكا / عالمي' },
+      EUR: { symbol: '€',   rate: 0.92, name: 'أوروبا' }
+    };
+
+    let currentCurrency = 'SAR';
+    let currentFilter = 'all';
+    let cart = [];
+    let discountPercent = 0;
+
+    // 2. Data: Gift Cards with Regions & Amounts
+    const giftCards = [
+      {
+        id: 'psn',
+        title: 'بطاقات بلايستيشن ستور (PlayStation Store)',
+        icon: '🎮',
+        desc: 'اشحن محفظتك لشراء الألعاب والإضافات واشتراك PS Plus فوراً.',
+        regions: ['🇸🇦 الحساب السعودي (KSA)', '🇺🇸 الحساب الأمريكي (USA)', '🇦🇪 الحساب الإماراتي (UAE)', '🇰🇼 الحساب الكويتي (KWT)', '🇬🇧 الحساب البريطاني (UK)'],
+        amounts: [
+          { label: 'فئة 10$', usd: 10 },
+          { label: 'فئة 20$', usd: 20 },
+          { label: 'فئة 25$', usd: 25 },
+          { label: 'فئة 50$', usd: 50 },
+          { label: 'فئة 70$', usd: 70 },
+          { label: 'فئة 100$', usd: 100 }
+        ]
+      },
+      {
+        id: 'xbox',
+        title: 'بطاقات إكسبوكس وجيم باس (Xbox & Game Pass)',
+        icon: '🟢',
+        desc: 'رصيد Xbox Live وأكواد Game Pass Ultimate لجميع الحسابات.',
+        regions: ['🇸🇦 الحساب السعودي (KSA)', '🇺🇸 الحساب الأمريكي (USA)', '🇦🇪 الحساب الإماراتي (UAE)', '🇹🇷 الحساب التركي (TR)', '🌍 عالمي (Global)'],
+        amounts: [
+          { label: 'فئة 10$', usd: 10 },
+          { label: 'فئة 15$', usd: 15 },
+          { label: 'فئة 25$', usd: 25 },
+          { label: 'فئة 50$', usd: 50 },
+          { label: 'اشتراك Game Pass Ultimate شهر', usd: 17 },
+          { label: 'فئة 100$', usd: 100 }
+        ]
+      },
+      {
+        id: 'fortnite',
+        title: 'شحن فيبوكس فورت نايت (Fortnite V-Bucks)',
+        icon: '⚡',
+        desc: 'كود شحن رسمي ومباشر لحسابك في Epic Games لجميع المنصات.',
+        regions: ['🌍 عالمي (جميع الدول)', '🇸🇦 الشرق الأوسط والسعودية', '🇺🇸 أمريكي (USA)', '🇪🇺 أوروبي (EU)'],
+        amounts: [
+          { label: '1,000 V-Bucks', usd: 8.99 },
+          { label: '2,800 V-Bucks', usd: 22.99 },
+          { label: '5,000 V-Bucks', usd: 36.99 },
+          { label: '13,500 V-Bucks', usd: 89.99 }
+        ]
+      },
+      {
+        id: 'roblox',
+        title: 'بطاقات روبلوكس (Roblox Robux)',
+        icon: '🟥',
+        desc: 'اشحن رصيد Robux لتخصيص شخصيتك وشراء Gamepasses.',
+        regions: ['🌍 عالمي (Global)', '🇺🇸 أمريكي (USA)', '🇸🇦 سعودي (KSA)'],
+        amounts: [
+          { label: '800 Robux (10$)', usd: 10 },
+          { label: '1,700 Robux (20$)', usd: 20 },
+          { label: '4,500 Robux (50$)', usd: 50 },
+          { label: '10,000 Robux (100$)', usd: 100 }
+        ]
+      },
+      {
+        id: 'steam',
+        title: 'بطاقات ستيم (Steam Wallet)',
+        icon: '🖥️',
+        desc: 'اشحن محفظة Steam لألعاب الـ PC والمودات بأفضل سعر.',
+        regions: ['🇸🇦 ستيم السعودي', '🇺🇸 ستيم الأمريكي', '🇦🇪 ستيم الإماراتي', '🌍 عالمي'],
+        amounts: [
+          { label: 'فئة 5$', usd: 5 },
+          { label: 'فئة 10$', usd: 10 },
+          { label: 'فئة 20$', usd: 20 },
+          { label: 'فئة 50$', usd: 50 },
+          { label: 'فئة 100$', usd: 100 }
+        ]
+      },
+      {
+        id: 'discord',
+        title: 'اشتراك ديسكورد نيترو (Discord Nitro)',
+        icon: '💬',
+        desc: 'تفعيل رسمي 100% لبروفايلك وبوستات السيرفر.',
+        regions: ['🌍 تفعيل عالمي (Gift Link)'],
+        amounts: [
+          { label: 'Nitro Basic شهر', usd: 3.5 },
+          { label: 'Nitro Gaming شهر + 2 Boost', usd: 9.99 },
+          { label: 'Nitro Gaming سنة كاملة', usd: 95 }
+        ]
+      }
+    ];
+
+    // 3. Data: Popular Paid Games on Sale
+    const discountedGames = [
+      { id: 'gta6', title: 'Grand Theft Auto VI (GTA 6)', platform: 'PS5 / Xbox Series', icon: '🌴', oldUsd: 79.99, usd: 64.99, discount: '-19%' },
+      { id: 're9', title: 'Resident Evil Requiem', platform: 'PC Steam / PS5', icon: '🧟', oldUsd: 69.99, usd: 48.99, discount: '-30%' },
+      { id: 'pbz', title: 'Phantom Blade Zero', platform: 'PC Steam / PS5', icon: '⚔️', oldUsd: 59.99, usd: 44.99, discount: '-25%' },
+      { id: 'wolverine', title: "Marvel's Wolverine", platform: 'PS5', icon: '🐺', oldUsd: 69.99, usd: 52.99, discount: '-24%' },
+      { id: 'fh5', title: 'Forza Horizon 5 Premium Edition', platform: 'PC / Xbox / PS5', icon: '🏎️', oldUsd: 59.99, usd: 26.99, discount: '-55%' },
+      { id: 'fc26', title: 'EA SPORTS FC 26 Ultimate', platform: 'PC / PS5 / Xbox', icon: '⚽', oldUsd: 69.99, usd: 31.50, discount: '-55%' },
+      { id: 'bo3', title: 'Call of Duty: Black Ops III + Zombies Chronicles', platform: 'PC Steam', icon: '☣️', oldUsd: 59.99, usd: 19.79, discount: '-67%' },
+      { id: 'sonic', title: 'Sonic Racing: CrossWorlds', platform: 'PC Steam / PS5', icon: '🦔', oldUsd: 49.99, usd: 34.99, discount: '-30%' },
+      { id: 'mc', title: 'Minecraft Java & Bedrock Edition', platform: 'PC Official Key', icon: '⛏️', oldUsd: 29.99, usd: 18.99, discount: '-37%' }
+    ];
+
+    // 4. Data: MK442 Custom Services (From your projects & skills)
+    const mkServices = [
+      {
+        id: 'srv-uefn',
+        title: 'تصميم وبرمجة مابات Fortnite UEFN & Verse',
+        icon: '🗺️',
+        desc: 'بناء مابات احترافية (Zone Wars، مابات كفوف Slap، تايكون) مع برمجة أنظمة Verse كاملة وواجهة UI مخصصة.',
+        usd: 45
+      },
+      {
+        id: 'srv-roblox',
+        title: 'تطوير مابات وأنظمة Roblox Studio',
+        icon: '🧱',
+        desc: 'تصميم مابات روبلوكس متكاملة مع سكربتات Lua، متاجر Gamepass، وأنظمة حفظ البيانات.',
+        usd: 40
+      },
+      {
+        id: 'srv-dev',
+        title: 'برمجة أدوات وسكربتات (Python / AHK / Web)',
+        icon: '💻',
+        desc: 'تطوير برامج سطح مكتب بواجهة Dark-Neon، سكربتات أتمتة AutoHotkey، أو مواقع متكاملة.',
+        usd: 30
+      },
+      {
+        id: 'srv-pc',
+        title: 'تعديل وتحسين أداء البي سي (PC & BIOS Tuning)',
+        icon: '🚀',
+        desc: 'رفع الفريمات وتقليل التأخير (Input Delay)، ضبط إعدادات NVIDIA و BIOS وتحسين الويندوز للألعاب.',
+        usd: 15
+      },
+      {
+        id: 'srv-3d',
+        title: 'تصميم شخصيات 3D ورندر (Blender & UE5)',
+        icon: '🎨',
+        desc: 'نمذجة وتلوين شخصيات وأغراض 3D احترافية مع إضاءة سينمائية جاهزة للألعاب أو العرض.',
+        usd: 35
+      },
+      {
+        id: 'srv-va',
+        title: 'تمثيل صوتي احترافي (Voice Acting - AR/EN/ES)',
+        icon: '🎙️',
+        desc: 'أداء صوتي للشخصيات، الدبلجة، أو الإعلانات بثلاث لغات (العربية، الإنجليزية، الإسبانية) بجودة نقية.',
+        usd: 20
+      },
+      {
+        id: 'srv-edit',
+        title: 'مونتاج مقاطع الألعاب وتصميم Thumbnails',
+        icon: '🎬',
+        desc: 'مونتاج هايلايت احترافي عبر DaVinci Resolve و CapCut مع مؤثرات بصرية وصور مصغرة تجذب المشاهدات.',
+        usd: 12
+      },
+      {
+        id: 'srv-discord',
+        title: 'إنشاء وتنسيق سيرفرات Discord متكاملة',
+        icon: '🤖',
+        desc: 'تنظيم الرومات والرتب، إعداد بوتات الترحيب والـ Embeds والـ Webhooks بتصميم عصري.',
+        usd: 15
+      }
+    ];
+
+    // 5. Auto-Detect Country & Currency
+    async function detectUserCurrency() {
+      const statusEl = document.getElementById('geoStatus');
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+        const countryToCurrency = {
+          SA: 'SAR', KW: 'KWD', AE: 'AED', QA: 'QAR', BH: 'BHD', OM: 'OMR', US: 'USD'
+        };
+        const detected = countryToCurrency[data.country_code] || (data.continent_code === 'EU' ? 'EUR' : 'USD');
+        currentCurrency = detected;
+        document.getElementById('currencySelect').value = detected;
+        statusEl.innerHTML = `📍 تم ضبط العملة تلقائياً حسب موقعك: <strong>${currencies[detected].name} (${detected})</strong>`;
+      } catch (e) {
+        currentCurrency = 'SAR';
+        document.getElementById('currencySelect').value = 'SAR';
+        statusEl.innerHTML = `📍 العملة النشطة: <strong>السعودية (SAR)</strong> — يمكنك التغيير من الأعلى`;
+      }
+      renderAll();
+    }
+
+    function formatPrice(usdAmount) {
+      const c = currencies[currentCurrency];
+      const converted = usdAmount * c.rate;
+      const decimals = (currentCurrency === 'KWD' || currentCurrency === 'BHD' || currentCurrency === 'OMR') ? 2 : 2;
+      return `${converted.toFixed(decimals)} ${c.symbol}`;
+    }
+
+    function changeCurrency(val) {
+      currentCurrency = val;
+      renderAll();
+      updateCartUI();
+      showToast(`تم تحويل الأسعار إلى ${currencies[val].name}`);
+    }
+
+    // 6. Render Functions
+    function renderAll() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+
+      // Render Gift Cards
+      const cardsGrid = document.getElementById('cardsGrid');
+      cardsGrid.innerHTML = giftCards
+        .filter(item => item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query))
+        .map(card => `
+          <div class="card">
+            <div>
+              <div class="card-icon">${card.icon}</div>
+              <h3>${card.title}</h3>
+              <p>${card.desc}</p>
+              <div class="selectors-group">
+                <label>اختر دولة الحساب (الريجون):</label>
+                <select id="region-${card.id}">
+                  ${card.regions.map(r => `<option value="${r}">${r}</option>`).join('')}
+                </select>
+                <label>اختر الفئة / المبلغ:</label>
+                <select id="amount-${card.id}" onchange="updateCardPrice('${card.id}')">
+                  ${card.amounts.map((a, idx) => `<option value="${idx}">${a.label} — (${formatPrice(a.usd)})</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-current" id="price-${card.id}">${formatPrice(card.amounts[0].usd)}</div>
+              <button class="add-btn" onclick="addCardToCart('${card.id}')">+ أضف للسلة</button>
+            </div>
+          </div>
+        `).join('');
+
+      // Render Games
+      const gamesGrid = document.getElementById('gamesGrid');
+      gamesGrid.innerHTML = discountedGames
+        .filter(g => g.title.toLowerCase().includes(query) || g.platform.toLowerCase().includes(query))
+        .map(game => `
+          <div class="card">
+            <span class="card-badge">${game.discount} خصم</span>
+            <div>
+              <div class="card-icon">${game.icon}</div>
+              <h3>${game.title}</h3>
+              <p>المنصة: <strong>${game.platform}</strong> • كود رقمي أصلي وتفعيل فوري</p>
+            </div>
+            <div class="price-row">
+              <div>
+                <span class="price-current">${formatPrice(game.usd)}</span>
+                <span class="price-old">${formatPrice(game.oldUsd)}</span>
+              </div>
+              <button class="add-btn" onclick="addSimpleToCart('${game.title}', '${game.platform}', ${game.usd})">+ شراء</button>
+            </div>
+          </div>
+        `).join('');
+
+      // Render Services
+      const servicesGrid = document.getElementById('servicesGrid');
+      servicesGrid.innerHTML = mkServices
+        .filter(s => s.title.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query))
+        .map(srv => `
+          <div class="card">
+            <span class="card-badge service">خدمة MK442</span>
+            <div>
+              <div class="card-icon">${srv.icon}</div>
+              <h3>${srv.title}</h3>
+              <p>${srv.desc}</p>
+            </div>
+            <div class="price-row">
+              <div>
+                <small style="color:var(--text-muted); display:block; font-size:0.75rem;">تبدأ من</small>
+                <span class="price-current">${formatPrice(srv.usd)}</span>
+              </div>
+              <button class="add-btn" onclick="addSimpleToCart('${srv.title}', 'خدمة مخصصة', ${srv.usd})">+ اطلب الخدمة</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function updateCardPrice(cardId) {
+      const card = giftCards.find(c => c.id === cardId);
+      const idx = document.getElementById(`amount-${cardId}`).value;
+      document.getElementById(`price-${cardId}`).innerText = formatPrice(card.amounts[idx].usd);
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('section-cards').style.display = (filter === 'all' || filter === 'cards') ? 'block' : 'none';
+      document.getElementById('section-games').style.display = (filter === 'all' || filter === 'games') ? 'block' : 'none';
+      document.getElementById('section-services').style.display = (filter === 'all' || filter === 'services') ? 'block' : 'none';
+    }
+
+    // 7. Cart Logic
+    function addCardToCart(cardId) {
+      const card = giftCards.find(c => c.id === cardId);
+      const region = document.getElementById(`region-${cardId}`).value;
+      const amountIdx = document.getElementById(`amount-${cardId}`).value;
+      const selectedAmount = card.amounts[amountIdx];
+
+      cart.push({
+        title: `${card.title} (${selectedAmount.label})`,
+        meta: region,
+        usd: selectedAmount.usd
+      });
+      updateCartUI();
+      showToast(`تمت إضافة ${selectedAmount.label} إلى السلة`);
+    }
+
+    function addSimpleToCart(title, meta, usd) {
+      cart.push({ title, meta, usd });
+      updateCartUI();
+      showToast(`تمت إضافة "${title}" إلى السلة`);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code === 'MK442') {
+        discountPercent = 10;
+        showToast('🎉 تم تفعيل خصم كود MK442 بنسبة 10%!');
+      } else {
+        discountPercent = 0;
+        showToast('❌ كود الخصم غير صحيح (جرب MK442)');
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      const container = document.getElementById('cartItemsContainer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:2rem;">السلة فارغة حالياً 🛒</p>`;
+        document.getElementById('discountAmount').innerText = formatPrice(0);
+        document.getElementById('cartTotal').innerText = formatPrice(0);
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.title}</h4>
+            <small>${item.meta} • ${formatPrice(item.usd)}</small>
+          </div>
+          <button class="remove-item" onclick="removeFromCart(${idx})">حذف</button>
+        </div>
+      `).join('');
+
+      const subtotalUsd = cart.reduce((sum, item) => sum + item.usd, 0);
+      const discountUsd = subtotalUsd * (discountPercent / 100);
+      const finalUsd = subtotalUsd - discountUsd;
+
+      document.getElementById('discountAmount').innerText = `- ${formatPrice(discountUsd)}`;
+      document.getElementById('cartTotal').innerText = formatPrice(finalUsd);
+    }
+
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('open');
+      document.getElementById('drawerOverlay').classList.toggle('open');
+    }
+
+    function copyCreatorCode() {
+      navigator.clipboard.writeText('MK442');
+      showToast('تم نسخ كود المبدع MK442! ✅');
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('أضف منتجات للسلة أولاً!');
+        return;
+      }
+      let msg = `مرحباً متجر MK442، أرغب بطلب التالي:\n\n`;
+      cart.forEach((item, i) => {
+        msg += `${i + 1}. ${item.title} [${item.meta}] - ${formatPrice(item.usd)}\n`;
+      });
+      const totalText = document.getElementById('cartTotal').innerText;
+      msg += `\nالإجمالي (${currentCurrency}): ${totalText}`;
+      
+      // استبدل رقم الواتساب برقمك الخاص بصيغة دولية بدون +
+      const phone = "966500000000"; 
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.innerText = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // Init
+    detectUserCurrency();
+  </script>
+</body>
+</html>
